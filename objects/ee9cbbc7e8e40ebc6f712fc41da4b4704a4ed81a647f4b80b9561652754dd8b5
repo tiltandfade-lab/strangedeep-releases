@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "medium-gambeson",
+  "displayName": "Gambeson (medium under-slot)",
+  "layer": "under",
+  "attach": "soft",
+  "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "hand_l",
+    "hand_r",
+    "head",
+    "lowerarm_l",
+    "lowerarm_r",
+    "neck_01",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "upperarm_l",
+    "upperarm_r"
+  ],
+  "vertices": 2111,
+  "weightClass": "medium",
+  "triangles": 3561,
+  "materials": [
+    "cloth"
+  ],
+  "handles": [
+    {
+      "name": "Radius",
+      "at0": "arming doublet",
+      "at1": "padded jack",
+      "default": 0.5,
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "keyframes": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "line": {
+        "start": [
+          -0.1362,
+          1.2649,
+          0.1251
+        ],
+        "end": [
+          -0.1424,
+          1.2625,
+          0.1296
+        ],
+        "lengthMm": 8.0
+      },
+      "animation": {
+        "name": "Radius",
+        "frames": [
+          0,
+          30
+        ],
+        "framesPerSecond": 30
+      }
+    },
+    {
+      "name": "RadiusBottom",
+      "at0": "tucked skirt",
+      "at1": "full skirt",
+      "default": 0.5,
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "keyframes": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "line": {
+        "start": [
+          0.2124,
+          0.74,
+          0.03
+        ],
+        "end": [
+          0.3004,
+          0.74,
+          0.03
+        ],
+        "lengthMm": 88.0
+      },
+      "animation": {
+        "name": "RadiusBottom",
+        "frames": [
+          0,
+          30
+        ],
+        "framesPerSecond": 30
+      }
+    }
+  ],
+  "regionClasses": {
+    "0": "cloth"
+  },
+  "materialClasses": [
+    "cloth"
+  ],
+  "coverageCm2": 9454.6,
+  "mass": 1418.19,
+  "countsTowardItem": true,
+  "build": {
+    "family": "F1",
+    "familyName": "Riveted iron",
+    "weightClass": "heavy",
+    "generator": "tools/armor-kit/build_f1_hero.py",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "generatorSha256": "c068e67af654371b6fb10e67b0a02d7db528e64fe6bbcc4fb2520cf124739306",
+    "librarySha256": "de639b4b62efcfe49a434319acb963f5cd56e60264a66e31f8439d375050b688",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "glb": "medium-gambeson.glb",
+    "glbBytes": 1134452,
+    "glbSha256": "83973a782b48d8fcc8adec5c6649eee9a897330cda97a05f932ca553a7fc5531",
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "paintUvTransfer": {
+      "tool": "tools/paint-over-views/attach_paint_uv.py",
+      "atlas": "source-assets/painted/batch-3-2026-11-22/medium-gambeson/model_unwrapped.glb",
+      "atlasSha256": "accdefb1d92fa4e4c2c6621ebfc0c6d076643b9eaaaab1926e7753c67c5ccba1",
+      "baseGlbSha256": "877429da9dddbad3be0a29bfbc74fc60f7d32a349760d6f9188e463bed28cc42",
+      "baseVertices": 2340,
+      "additionalUvSeamVertices": 677
+    }
+  },
+  "verification": {
+    "glb": {
+      "file": "medium-gambeson.glb",
+      "targetNames": [
+        "Radius@0",
+        "Radius@0.25",
+        "Radius@0.75",
+        "Radius@1",
+        "RadiusBottom@0",
+        "RadiusBottom@0.25",
+        "RadiusBottom@0.75",
+        "RadiusBottom@1"
+      ],
+      "primitives": [
+        {
+          "vertices": 3017,
+          "triangles": 3561,
+          "targets": 8,
+          "material": 0
+        }
+      ],
+      "triangles": 3561,
+      "vertices": 3017,
+      "targets": {
+        "Radius@0": {
+          "maxDeltaM": 0.00399,
+          "verticesMoved": 1459
+        },
+        "Radius@0.25": {
+          "maxDeltaM": 0.002,
+          "verticesMoved": 1459
+        },
+        "Radius@0.75": {
+          "maxDeltaM": 0.002,
+          "verticesMoved": 1457
+        },
+        "Radius@1": {
+          "maxDeltaM": 0.00399,
+          "verticesMoved": 1469
+        },
+        "RadiusBottom@0": {
+          "maxDeltaM": 0.04,
+          "verticesMoved": 628
+        },
+        "RadiusBottom@0.25": {
+          "maxDeltaM": 0.02,
+          "verticesMoved": 628
+        },
+        "RadiusBottom@0.75": {
+          "maxDeltaM": 0.024,
+          "verticesMoved": 628
+        },
+        "RadiusBottom@1": {
+          "maxDeltaM": 0.048,
+          "verticesMoved": 628
+        }
+      },
+      "animations": {
+        "Radius": {
+          "start": 0.0,
+          "end": 1.0,
+          "samples": 31,
+          "peakWeight": 1.0
+        },
+        "RadiusBottom": {
+          "start": 0.0,
+          "end": 1.0,
+          "samples": 31,
+          "peakWeight": 1.0
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "clavicle_l": 479,
+        "clavicle_r": 511,
+        "hand_l": 92,
+        "hand_r": 106,
+        "head": 293,
+        "lowerarm_l": 293,
+        "lowerarm_r": 316,
+        "neck_01": 516,
+        "pelvis": 951,
+        "spine_01": 698,
+        "spine_02": 522,
+        "spine_03": 1327,
+        "thigh_l": 173,
+        "thigh_r": 172,
+        "thumb_01_l": 4,
+        "thumb_01_r": 4,
+        "upperarm_l": 538,
+        "upperarm_r": 572
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    }
+  },
+  "notes": "Chest under-slot for medium armour: a quilted gambeson with sleeves and a split skirt (walnut-parlour-jack, caiman-river-jack, mirrorball-brigandine), with a padded collar up the neck and its skirt to mid-thigh. Bends with the body.",
+  "slot": "chest",
+  "keyframing": "sampled from the builder at every keyframe",
+  "ideas": {
+    "Radius": [
+      "a thin arming doublet",
+      "a gambeson",
+      "a thick padded jack"
+    ],
+    "RadiusBottom": [
+      "tucked skirt",
+      "A-line skirt",
+      "full skirt"
+    ]
+  }
+}

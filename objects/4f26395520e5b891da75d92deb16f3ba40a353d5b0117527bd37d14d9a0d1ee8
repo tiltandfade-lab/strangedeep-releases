@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "note": "The speed watch's numbers (lane speed-watch, Adam, November 30: track everything that makes the game slow). A STALL line is written once the game has held input or a move for stallAfterSeconds while frames keep drawing, then every stallRepeatSeconds while it lasts. A move whose host reply plus playback passes moveBudgetMs (the responsiveness gate's per-move maximum) writes one MOVE_SLOW line; a frame longer than hitchMs writes one HITCH line. MOVE_SLOW and HITCH lines share at most hitchLinesPerMinute a minute. user://logs/speed-report.txt is rewritten every reportEverySeconds, on a segment change and on a clean quit. docs/SPEED-WATCH.md says what each line means.",
+  "stallAfterSeconds": 5,
+  "stallRepeatSeconds": 10,
+  "moveBudgetMs": 100,
+  "hitchMs": 100,
+  "hitchLinesPerMinute": 30,
+  "reportEverySeconds": 60
+}

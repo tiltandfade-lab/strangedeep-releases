@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "light-trousers",
+  "displayName": "Trousers (light under-slot)",
+  "layer": "under",
+  "attach": "soft",
+  "bones": [
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "head",
+    "neck_01",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "upperarm_l",
+    "upperarm_r"
+  ],
+  "vertices": 1034,
+  "weightClass": "light",
+  "triangles": 1501,
+  "materials": [
+    "cloth"
+  ],
+  "handles": [
+    {
+      "name": "Radius",
+      "at0": "thin linen",
+      "at1": "quilted",
+      "default": 0.5,
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "keyframes": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "line": {
+        "start": [
+          0.0,
+          0.8406,
+          0.0538
+        ],
+        "end": [
+          0.0,
+          0.8376,
+          0.0542
+        ],
+        "lengthMm": 3.0
+      },
+      "animation": {
+        "name": "Radius",
+        "frames": [
+          0,
+          30
+        ],
+        "framesPerSecond": 30
+      }
+    }
+  ],
+  "regionClasses": {
+    "0": "cloth"
+  },
+  "materialClasses": [
+    "cloth"
+  ],
+  "coverageCm2": 7583.6,
+  "mass": 1137.54,
+  "countsTowardItem": true,
+  "build": {
+    "family": "F1",
+    "familyName": "Riveted iron",
+    "weightClass": "heavy",
+    "generator": "tools/armor-kit/build_f1_hero.py",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "generatorSha256": "10c450c160b3e69b2e28320d659c53f7ed340f7c763c3a975ae78d81c4a2c568",
+    "librarySha256": "2aa2876616398e05f72968104f81da9907178b202942dbc990dee463b43cb525",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "glb": "light-trousers.glb",
+    "glbBytes": 386088,
+    "glbSha256": "3e59f91b53ff98bb9f30820b39548acb566322ea1180284a4997612fc29a51a4",
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "paintUvTransfer": {
+      "tool": "tools/paint-over-views/attach_paint_uv.py",
+      "atlas": "source-assets/painted/batch-3-2026-11-22/light-trousers/model_unwrapped.glb",
+      "atlasSha256": "eb2df34ca2b1f8fffb4e777baf2ce6479e4b37721477a70496536f2d92783729",
+      "baseGlbSha256": "366d32eb17d92d0549dd2c1fc408355dfa0a6fb9b3053badb0121971fb45883f",
+      "baseVertices": 1088,
+      "additionalUvSeamVertices": 291
+    }
+  },
+  "verification": {
+    "glb": {
+      "file": "light-trousers.glb",
+      "targetNames": [
+        "Radius@0",
+        "Radius@0.25",
+        "Radius@0.75",
+        "Radius@1"
+      ],
+      "primitives": [
+        {
+          "vertices": 1379,
+          "triangles": 1501,
+          "targets": 4,
+          "material": 0
+        }
+      ],
+      "triangles": 1501,
+      "vertices": 1379,
+      "targets": {
+        "Radius@0": {
+          "maxDeltaM": 0.001,
+          "verticesMoved": 936
+        },
+        "Radius@0.25": {
+          "maxDeltaM": 0.0005,
+          "verticesMoved": 936
+        },
+        "Radius@0.75": {
+          "maxDeltaM": 0.001,
+          "verticesMoved": 936
+        },
+        "Radius@1": {
+          "maxDeltaM": 0.002,
+          "verticesMoved": 936
+        }
+      },
+      "animations": {
+        "Radius": {
+          "start": 0.0,
+          "end": 1.0,
+          "samples": 31,
+          "peakWeight": 1.0
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "calf_l": 340,
+        "calf_r": 327,
+        "clavicle_l": 63,
+        "clavicle_r": 56,
+        "foot_l": 168,
+        "foot_r": 50,
+        "head": 38,
+        "neck_01": 114,
+        "pelvis": 474,
+        "spine_01": 279,
+        "spine_02": 111,
+        "spine_03": 154,
+        "thigh_l": 453,
+        "thigh_r": 426,
+        "upperarm_l": 44,
+        "upperarm_r": 42
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    }
+  },
+  "notes": "Legs under-slot for light armour: trousers to just above the ankle (tideglass-drifter, foresters-line). Bends with the body.",
+  "slot": "legs",
+  "keyframing": "sampled from the builder at every keyframe",
+  "ideas": {
+    "Radius": [
+      "thin linen",
+      "linen",
+      "quilted"
+    ]
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "light-tunic",
+  "displayName": "Tunic (light under-slot)",
+  "layer": "under",
+  "attach": "soft",
+  "bones": [
+    "clavicle_l",
+    "clavicle_r",
+    "hand_l",
+    "hand_r",
+    "head",
+    "lowerarm_l",
+    "lowerarm_r",
+    "neck_01",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "upperarm_l",
+    "upperarm_r"
+  ],
+  "vertices": 1952,
+  "weightClass": "light",
+  "triangles": 3317,
+  "materials": [
+    "cloth"
+  ],
+  "handles": [
+    {
+      "name": "Radius",
+      "at0": "thin linen",
+      "at1": "quilted",
+      "default": 0.5,
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "keyframes": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "line": {
+        "start": [
+          -0.0129,
+          1.275,
+          0.1444
+        ],
+        "end": [
+          -0.0124,
+          1.2758,
+          0.1477
+        ],
+        "lengthMm": 3.5
+      },
+      "animation": {
+        "name": "Radius",
+        "frames": [
+          0,
+          30
+        ],
+        "framesPerSecond": 30
+      }
+    },
+    {
+      "name": "RadiusBottom",
+      "at0": "tucked skirt",
+      "at1": "full skirt",
+      "default": 0.5,
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "keyframes": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "line": {
+        "start": [
+          -0.1976,
+          0.84,
+          0.03
+        ],
+        "end": [
+          -0.2856,
+          0.84,
+          0.03
+        ],
+        "lengthMm": 88.0
+      },
+      "animation": {
+        "name": "RadiusBottom",
+        "frames": [
+          0,
+          30
+        ],
+        "framesPerSecond": 30
+      }
+    }
+  ],
+  "regionClasses": {
+    "0": "cloth"
+  },
+  "materialClasses": [
+    "cloth"
+  ],
+  "coverageCm2": 8241.1,
+  "mass": 1236.16,
+  "countsTowardItem": true,
+  "build": {
+    "family": "F1",
+    "familyName": "Riveted iron",
+    "weightClass": "heavy",
+    "generator": "tools/armor-kit/build_f1_hero.py",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "generatorSha256": "c068e67af654371b6fb10e67b0a02d7db528e64fe6bbcc4fb2520cf124739306",
+    "librarySha256": "de639b4b62efcfe49a434319acb963f5cd56e60264a66e31f8439d375050b688",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "glb": "light-tunic.glb",
+    "glbBytes": 1015048,
+    "glbSha256": "e3ee3343066f09ad78047be57c7ad03090d982c05e2420541e15e7ecce50b6f3",
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "paintUvTransfer": {
+      "tool": "tools/paint-over-views/attach_paint_uv.py",
+      "atlas": "source-assets/painted/batch-3-2026-11-22/light-tunic/model_unwrapped.glb",
+      "atlasSha256": "151e95a806cf52525d3d94003f8c7e08766afa09c475e06327eaeb586a337cea",
+      "baseGlbSha256": "40d871af5770e1933b88704f97908b96b443d9a08b46bb5c8bf238969e653ba7",
+      "baseVertices": 2168,
+      "additionalUvSeamVertices": 542
+    }
+  },
+  "verification": {
+    "glb": {
+      "file": "light-tunic.glb",
+      "targetNames": [
+        "Radius@0",
+        "Radius@0.25",
+        "Radius@0.75",
+        "Radius@1",
+        "RadiusBottom@0",
+        "RadiusBottom@0.25",
+        "RadiusBottom@0.75",
+        "RadiusBottom@1"
+      ],
+      "primitives": [
+        {
+          "vertices": 2710,
+          "triangles": 3317,
+          "targets": 8,
+          "material": 0
+        }
+      ],
+      "triangles": 3317,
+      "vertices": 2710,
+      "targets": {
+        "Radius@0": {
+          "maxDeltaM": 0.001,
+          "verticesMoved": 807
+        },
+        "Radius@0.25": {
+          "maxDeltaM": 0.001,
+          "verticesMoved": 807
+        },
+        "Radius@0.75": {
+          "maxDeltaM": 0.00125,
+          "verticesMoved": 1286
+        },
+        "Radius@1": {
+          "maxDeltaM": 0.0025,
+          "verticesMoved": 1286
+        },
+        "RadiusBottom@0": {
+          "maxDeltaM": 0.04,
+          "verticesMoved": 654
+        },
+        "RadiusBottom@0.25": {
+          "maxDeltaM": 0.02,
+          "verticesMoved": 654
+        },
+        "RadiusBottom@0.75": {
+          "maxDeltaM": 0.024,
+          "verticesMoved": 654
+        },
+        "RadiusBottom@1": {
+          "maxDeltaM": 0.048,
+          "verticesMoved": 654
+        }
+      },
+      "animations": {
+        "Radius": {
+          "start": 0.0,
+          "end": 1.0,
+          "samples": 31,
+          "peakWeight": 1.0
+        },
+        "RadiusBottom": {
+          "start": 0.0,
+          "end": 1.0,
+          "samples": 31,
+          "peakWeight": 1.0
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "clavicle_l": 357,
+        "clavicle_r": 353,
+        "hand_l": 86,
+        "hand_r": 88,
+        "head": 61,
+        "lowerarm_l": 270,
+        "lowerarm_r": 293,
+        "neck_01": 222,
+        "pelvis": 1023,
+        "spine_01": 844,
+        "spine_02": 543,
+        "spine_03": 1011,
+        "thigh_l": 196,
+        "thigh_r": 180,
+        "thumb_01_l": 5,
+        "thumb_01_r": 5,
+        "upperarm_l": 486,
+        "upperarm_r": 507
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    }
+  },
+  "notes": "Chest under-slot for light armour: a sleeved tunic to the top of the thigh (ravenglass-coat, red-bloom-veil, loomshift-runner, dartglass-runner). Bends with the body.",
+  "slot": "chest",
+  "keyframing": "sampled from the builder at every keyframe",
+  "ideas": {
+    "Radius": [
+      "thin linen",
+      "linen",
+      "quilted"
+    ],
+    "RadiusBottom": [
+      "tucked skirt",
+      "A-line skirt",
+      "full skirt"
+    ]
+  }
+}
