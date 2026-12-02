@@ -1477,7 +1477,9 @@ function priorityAttempt(obs, bot, me, enemies, ability) {
   if (ability === "battlefield-medicine") cells2 = fraction(me) <= 0.6 ? [me.cellId] : [];
   else if (ability === DEMOLITION || ability === "fire-wall") {
     cells2 = [...enemies].filter((enemy) => chebyshev(me.position, enemy.position) >= 3 && manhattan(me.position, enemy.position) <= 4).sort((a, b) => meleeThreat(bot.memory, b.position, enemies) - meleeThreat(bot.memory, a.position, enemies) || byId(a, b)).map((enemy) => enemy.cellId);
-  } else if (ability === "suppression" || ability === SHIELD_THROW) cells2 = [...enemies].sort(byId).map((enemy) => enemy.cellId);
+  } else if (ability === "suppression" || ability === SHIELD_THROW) {
+    cells2 = ability === "suppression" && equippedKind(obs) !== "ranged" ? [] : [...enemies].filter((enemy) => chebyshev(me.position, enemy.position) <= 4).sort(byId).map((enemy) => enemy.cellId);
+  }
   const cell4 = cells2.find((id3) => !tried(id3));
   if (cell4 === void 0) return void 0;
   mark(cell4);
@@ -4822,6 +4824,126 @@ function reactionDefenseClass(action3) {
   return action3.dualWield?.counter === void 0 ? reactionAttackClass(action3.scopedBasic?.basis ?? action3) : "melee-weapon";
 }
 
+// src/floor/empty-champion-data.ts
+var EMPTY_CHAMPION_ADAMS_PLACEHOLDERS = Object.freeze({
+  /** Its health for one to four heroes entering the room. Proposed 30, 52, 72, 90: the captain's table plus about a third. */
+  healthByPartySize: Object.freeze([0, 30, 52, 72, 90]),
+  /** Its plate. Proposed 4, one over the captain. */
+  armor: 4,
+  /** Evasion of its own. Proposed 0, as every slime, the captain and the animated armour. */
+  evasion: 0,
+  /** Its lumbering move, in squares. Proposed 3: half a hero's step rate (Adam, November 17: "he isn't lumbering at all"). */
+  movementAllowance: 3,
+  /** Sight in cells. Proposed 8, the captain's and the animated armour's. */
+  visionCells: 8,
+  /** Initiative. Proposed -2: slow and heavy, later than the animated armour's -1. */
+  initiativeModifier: -2,
+  /** Its great-sword strike: one a turn, slow and heavy. Proposed 70%; flat 8 to 14 since lane backlog-4-10 (was 2d8+2, 4 to 18; same average 11). */
+  strike: Object.freeze({ accuracyPercent: 70, damageModifier: 2, damageRange: Object.freeze({ minimum: 6, maximum: 12, criticalMultiplier: 2 }) })
+});
+var EMPTY_CHAMPION = Object.freeze({
+  version: "empty-champion-v1",
+  id: "empty-champion",
+  /** The kind Godot draws it as (big-kit-kinds.json). */
+  bigKit: "empty-champion",
+  footprint: "2x2",
+  nameKey: "enemy.empty-champion.name",
+  strikeKey: "enemy.empty-champion.strike",
+  creatureClass: "construct",
+  floorDepth: 3
+});
+var BIG_KIT_KINDS = Object.freeze([EMPTY_CHAMPION.bigKit]);
+function parseBigKitKind(value) {
+  if (!BIG_KIT_KINDS.includes(value)) throw new RangeError("Unknown big kit kind");
+  return value;
+}
+function emptyChampionHealth(partySize) {
+  const health2 = EMPTY_CHAMPION_ADAMS_PLACEHOLDERS.healthByPartySize[partySize];
+  if (!Number.isSafeInteger(partySize) || partySize < 1 || health2 === void 0) throw new RangeError("The champion is born for one to four heroes");
+  return health2;
+}
+var EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS = Object.freeze({
+  /** Which piece falls next, first to last. Proposed: the brief's example, helm, left pauldron, right gauntlet, sword. */
+  shedOrder: Object.freeze(["helm", "left-pauldron", "right-gauntlet", "sword"]),
+  /** A single hit that deals at least this much knocks the next piece loose. Proposed 5: the top of a plain sword hit (3 to 5), so a heavy blow or a critical sheds and a glancing one does not. */
+  shedLine: 5,
+  /** At most this many pieces fall from one hit. Proposed 1, the brief's default. */
+  shedsPerHit: 1,
+  /** A loose piece's health. Proposed 8: under the animated armour's own 23, since the piece is a part of a suit. */
+  pieceHealth: 8,
+  /** Armour the champion loses for each piece shed. Proposed 1, so its 4 armour is bare at the fourth piece (the frame). */
+  armourPerPiece: 1
+});
+var CHAMPION_PIECE_CONSTRUCT = Object.freeze({
+  "helm": "animated-armour",
+  "left-pauldron": "animated-armour",
+  "right-gauntlet": "animated-armour",
+  "sword": "flying-sword"
+});
+
+// src/floor/empty-champion-events.ts
+var PIECES = EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedOrder;
+var isPiece = (v) => PIECES.includes(v);
+var parsePiece = (v) => {
+  if (!isPiece(v)) throw new RangeError("Unknown champion piece");
+  return v;
+};
+function parseChampionShed(value) {
+  const r = jsonRecord(value, ["shed"]);
+  if (!Array.isArray(r.shed) || r.shed.length < 1 || r.shed.length > PIECES.length || r.shed.some((p, i) => p !== PIECES[i])) throw new RangeError("A champion sheds its pieces in order, none twice");
+  return Object.freeze({ shed: Object.freeze(r.shed.map(parsePiece)) });
+}
+function parseChampionPiece(value) {
+  const r = jsonRecord(value, ["from", "piece"]);
+  return Object.freeze({ from: parseStableId(r.from, "actor"), piece: parsePiece(r.piece) });
+}
+var championPieceActorId = (championId, piece) => makeStableId("actor", [championId, EMPTY_CHAMPION.version, "piece", piece]);
+function parseChampionPieceShed(value) {
+  const has = value !== null && typeof value === "object" && Object.hasOwn(value, "loose");
+  const r = jsonRecord(value, ["type", "championId", "piece", "previewId", "damage", ...has ? ["loose"] : []]);
+  if (r.type !== "floor-champion-piece-shed") throw new RangeError("Invalid champion piece event");
+  let loose2;
+  if (has) {
+    const l = jsonRecord(r.loose, ["actorId", "cellId", "construct", "movementAllowance", "visionCells", "initiativeModifier", "evasion", "armor", "maximumHitPoints"]);
+    if (l.construct !== CHAMPION_PIECE_CONSTRUCT[parsePiece(r.piece)]) throw new RangeError("A loose piece fights as its own construct");
+    loose2 = Object.freeze({
+      actorId: parseStableId(l.actorId, "actor"),
+      cellId: parseStableId(l.cellId, "cell"),
+      construct: l.construct,
+      movementAllowance: jsonInteger(l.movementAllowance),
+      visionCells: jsonInteger(l.visionCells),
+      initiativeModifier: jsonInteger(l.initiativeModifier, -100),
+      evasion: jsonInteger(l.evasion),
+      armor: jsonInteger(l.armor),
+      maximumHitPoints: jsonInteger(l.maximumHitPoints, 1)
+    });
+  }
+  return Object.freeze({
+    type: "floor-champion-piece-shed",
+    championId: parseStableId(r.championId, "actor"),
+    piece: parsePiece(r.piece),
+    previewId: parseStableId(r.previewId, "preview"),
+    damage: jsonInteger(r.damage, 1),
+    ...loose2 === void 0 ? {} : { loose: loose2 }
+  });
+}
+function parseChampionCollapsed(value) {
+  const r = jsonRecord(value, ["type", "championId", "fell"]);
+  if (r.type !== "floor-champion-collapsed" || !Array.isArray(r.fell)) throw new RangeError("Invalid champion collapse event");
+  const fell = r.fell.map((id3) => parseStableId(id3, "actor"));
+  if (new Set(fell).size !== fell.length) throw new RangeError("A piece falls once");
+  return Object.freeze({ type: "floor-champion-collapsed", championId: parseStableId(r.championId, "actor"), fell: Object.freeze(fell) });
+}
+var championShedLineIn = (precision) => precision ? EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedLine * 100 : EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedLine;
+var championArmourAfter = (bornArmour, shedCount) => Math.max(0, bornArmour - EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.armourPerPiece * shedCount);
+
+// src/floor/standing-effects.ts
+function clearStandingEffects(actor4) {
+  if (actor4.stance === void 0 && actor4.focus === void 0 && actor4.slow === void 0) return actor4;
+  const { stance: _stance, focus: _focus, slow: _slow, ...rest } = actor4;
+  return Object.freeze(rest);
+}
+
 // src/floor/slime-split-by-floor-data.ts
 var SLIME_SPLIT_BY_FLOOR = Object.freeze({
   "schemaVersion": 1,
@@ -5331,6 +5453,68 @@ function foldSlimeSplit(parts, event3, withoutPuddleOf) {
     tactical3 = trails2 === void 0 ? rest : { ...rest, slimeTrails: trails2 };
   }
   return { actors, statHealth, engine, awareActorIds, initiative, turn, tactical: tactical3 };
+}
+function foldChampionPieceShed(parts, event3) {
+  let { actors, statHealth, engine, awareActorIds, initiative, turn } = parts;
+  const e = parseChampionPieceShed(event3), champion = actors.find((a) => a.id === e.championId);
+  if (champion === void 0 || champion.bigKit !== EMPTY_CHAMPION.bigKit || !champion.capable || champion.hitPoints <= 0) throw new RangeError("Only a standing champion sheds a piece");
+  const shed = champion.champion?.shed ?? [];
+  if (shed.length >= EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedOrder.length || EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedOrder[shed.length] !== e.piece || e.damage < championShedLineIn(statHealth !== void 0)) throw new RangeError("A champion sheds its next piece to a heavy enough blow");
+  const loose2 = e.loose;
+  if (loose2 !== void 0 && (loose2.actorId !== championPieceActorId(e.championId, e.piece) || actors.some((a) => a.id === loose2.actorId || a.hitPoints > 0 && a.occupiedCells.includes(loose2.cellId))))
+    throw new RangeError("A loose piece needs its own free square");
+  const state = Object.freeze({ shed: Object.freeze([...shed, e.piece]) });
+  const at4 = actors.findIndex((a) => a.id === champion.id), born = champion.defense.armor;
+  const updated = Object.freeze({ ...champion, champion: state, defense: Object.freeze({ ...champion.defense, armor: championArmourAfter(born, 1) }) });
+  actors = Object.freeze(actors.map((a) => a.id === champion.id ? updated : a));
+  if (loose2 === void 0) return { actors, statHealth, engine, awareActorIds, initiative, turn };
+  const units = (points2) => statHealth === void 0 ? points2 : healthPointUnits(points2);
+  const body = Object.freeze({
+    id: loose2.actorId,
+    faction: "hostile",
+    occupiedCells: Object.freeze([loose2.cellId]),
+    capable: true,
+    movementAllowance: loose2.movementAllowance,
+    normalVisionRangeCells: loose2.visionCells,
+    darkPerceptionRangeCells: loose2.visionCells,
+    initiativeModifier: loose2.initiativeModifier,
+    defense: Object.freeze({ evasion: loose2.evasion, armor: loose2.armor }),
+    maximumHitPoints: units(loose2.maximumHitPoints),
+    hitPoints: units(loose2.maximumHitPoints),
+    construct: loose2.construct,
+    championPiece: Object.freeze({ from: champion.id, piece: e.piece })
+  });
+  if (statHealth !== void 0) {
+    const row3 = statHealth.actors.find((r) => r.actorId === champion.id);
+    if (row3 === void 0) throw new RangeError("A champion lacks its attributes");
+    statHealth = Object.freeze({ ...statHealth, actors: Object.freeze([...statHealth.actors, Object.freeze({ actorId: body.id, attributes: row3.attributes })]) });
+  }
+  if (engine !== void 0) {
+    const origin2 = engine.bodyOrigins.find((o) => o.actorId === champion.id);
+    if (origin2 === void 0) throw new RangeError("A champion lacks its body origin");
+    engine = { ...engine, bodyOrigins: [...engine.bodyOrigins, { ...origin2, actorId: body.id, permanentMaximumHealthUnits: body.maximumHitPoints }] };
+  }
+  actors = Object.freeze([...actors.slice(0, at4 + 1), body, ...actors.slice(at4 + 1)]);
+  if (awareActorIds.includes(champion.id)) awareActorIds = Object.freeze([...awareActorIds, body.id]);
+  const entry2 = initiative.findIndex((i) => i.actorId === champion.id);
+  if (entry2 >= 0) {
+    const { openingPriority: _priority, ...place } = initiative[entry2];
+    initiative = Object.freeze([...initiative.slice(0, entry2 + 1), Object.freeze({ ...place, actorId: body.id }), ...initiative.slice(entry2 + 1)]);
+    if (turn !== void 0 && turn.initiativeIndex > entry2) turn = { ...turn, initiativeIndex: turn.initiativeIndex + 1 };
+  }
+  return { actors, statHealth, engine, awareActorIds, initiative, turn };
+}
+function foldChampionCollapsed(parts, event3) {
+  const e = parseChampionCollapsed(event3), champion = parts.actors.find((a) => a.id === e.championId);
+  if (champion === void 0 || champion.bigKit !== EMPTY_CHAMPION.bigKit || champion.capable || champion.hitPoints !== 0) throw new RangeError("A champion collapses only once it has fallen");
+  const standing4 = parts.actors.filter((a) => a.championPiece?.from === champion.id && a.capable).map((a) => a.id);
+  if (standing4.length !== e.fell.length || standing4.some((id3, i) => e.fell[i] !== id3)) throw new RangeError("The champion's standing pieces fall with it, all of them");
+  const down = new Set(e.fell);
+  return { ...parts, actors: Object.freeze(parts.actors.map((a) => down.has(a.id) ? Object.freeze({ ...clearStandingEffects(a), hitPoints: 0, capable: false }) : a)) };
+}
+function foldBornBodies(parts, event3, withoutPuddleOf) {
+  if (event3.type === "floor-slime-split") return foldSlimeSplit(parts, event3, withoutPuddleOf);
+  return { ...parts, ...(event3.type === "floor-champion-piece-shed" ? foldChampionPieceShed : foldChampionCollapsed)(parts, event3) };
 }
 
 // src/floor/surface-tiles.ts
@@ -10968,13 +11152,6 @@ function largeBodyPushPlan(view, attackerId, targetId, tiles, knowledge, critica
   return blockRoute(view, targetId, attackerId, pair11.from, step, tiles, knowledge, critical);
 }
 
-// src/floor/standing-effects.ts
-function clearStandingEffects(actor4) {
-  if (actor4.stance === void 0 && actor4.focus === void 0 && actor4.slow === void 0) return actor4;
-  const { stance: _stance, focus: _focus, slow: _slow, ...rest } = actor4;
-  return Object.freeze(rest);
-}
-
 // src/floor/weapon-triggers.ts
 function weaponContactSources(event3) {
   const authored = event3.damageSource?.action;
@@ -13023,6 +13200,148 @@ function masochismOrdinaryForecast(state, actorId, action3, profile, sourceModif
   return { normal: bounds2(false), critical: bounds2(true) };
 }
 
+// src/floor/animated-armour-data.ts
+var ANIMATED_ARMOUR_ADAMS_PLACEHOLDERS = Object.freeze({
+  /** Armour of its own under the suit. Proposed 0: the suit is the whole body, so all its armour is the plate it wears. */
+  naturalArmor: 0,
+  /** Evasion of its own. Proposed 0, as every slime and the captain. */
+  evasion: 0,
+  /** Sight in cells. Proposed 8, the captain's and the Stringling's draft. */
+  visionCells: 8,
+  /** Initiative. Proposed -1: a little late, like its motion. */
+  initiativeModifier: -1,
+  /** The wall of steel: how far, in steps, it will leave the square it woke on. Proposed 2: it holds the aisle, not the room. */
+  holdRadiusCells: 2,
+  /** Each piece's craftsmanship (percent). Proposed 100, plain plate: the suit's armour is exactly its pieces' book armour. */
+  suitCraftsmanshipPercent: 100
+});
+var ANIMATED_ARMOUR_CORE = Object.freeze({
+  version: "animated-armour-v1",
+  id: "animated-armour",
+  nameKey: "enemy.animated-armour.name",
+  slamKey: "enemy.animated-armour.slam",
+  creatureClass: "construct",
+  floorDepth: 3,
+  /** The Floor 3 anchor slot (November 12 roster page). */
+  maximumHitPoints: 23,
+  slam: Object.freeze({ accuracyPercent: 75, minimum: 1, maximum: 4 }),
+  movementAllowance: 5,
+  heightMetres: 1.75
+});
+var animatedArmourSlamId = (actorId) => makeStableId("action", [actorId, ANIMATED_ARMOUR_CORE.version, "slam"]);
+var animatedArmourSlamSpec = (actorId) => {
+  const { accuracyPercent, minimum, maximum } = ANIMATED_ARMOUR_CORE.slam;
+  return {
+    schemaVersion: 3,
+    id: animatedArmourSlamId(actorId),
+    kind: "melee",
+    label: ANIMATED_ARMOUR_CORE.slamKey,
+    minimumRangeCells: 1,
+    maximumRangeCells: 1,
+    accuracyPercent,
+    damageDice: 1,
+    damageDieSides: maximum - minimum + 1,
+    damageModifier: minimum - 1,
+    damageRange: defineDamageRange({ minimum, maximum, criticalMultiplier: 2 }),
+    requiresLineOfSight: true,
+    usesCover: false
+  };
+};
+var animatedArmourTacticSpec = (actorId) => ({
+  schemaVersion: 1,
+  id: makeStableId("tactic", [actorId, ANIMATED_ARMOUR_CORE.version, "wall-of-steel"]),
+  label: ANIMATED_ARMOUR_CORE.nameKey,
+  actionId: animatedArmourSlamId(actorId),
+  attackPriorityScore: 1e5,
+  hitChanceWeight: 100,
+  distanceWeight: 20,
+  movementCostWeight: 8,
+  creatureClass: ANIMATED_ARMOUR_CORE.creatureClass
+});
+
+// src/floor/flying-sword-data.ts
+var FLYING_SWORD_ADAMS_PLACEHOLDERS = Object.freeze({
+  /** "Hard to hit": its armour (points off a hero's hit chance). Proposed 10, one heavy chest plate's armour. */
+  armor: 10,
+  /** Evasion. Proposed 0, as every slime and the captain. */
+  evasion: 0,
+  visionCells: 8,
+  /** Initiative. Proposed +2: it is quick. */
+  initiativeModifier: 2,
+  /** A Rare sword's health, as a percent of its own (lane flying-sword-loot, November 18; Monsters and Bosses, "November 17 — a beaten
+   * sword breaks its spell and drops as loot": "about one and a half times the health, to tune in playtest"). Proposed 150. */
+  rareHealthPercent: 150
+});
+var FLYING_SWORD = Object.freeze({
+  version: "flying-sword-v1",
+  id: "flying-sword",
+  nameKey: "enemy.flying-sword.name",
+  cutKey: "enemy.flying-sword.cut",
+  creatureClass: "construct",
+  floorDepth: 3,
+  /** The Floor 3 skirmisher slot (November 12 roster page). */
+  maximumHitPoints: 12,
+  cut: Object.freeze({ accuracyPercent: 70, minimum: 2, maximum: 9 }),
+  movementAllowance: 10,
+  /** Flies: ground hazards (trails, rubble, gaps) never touch it and it passes over other figures; it never ends on one. */
+  flight: Object.freeze({ ignoresGroundHazards: true, passesOverFigures: true })
+});
+var flyingSwordCutId = (actorId) => makeStableId("action", [actorId, FLYING_SWORD.version, "cut"]);
+var flyingSwordCutSpec = (actorId) => {
+  const { accuracyPercent, minimum, maximum } = FLYING_SWORD.cut;
+  return {
+    schemaVersion: 3,
+    id: flyingSwordCutId(actorId),
+    kind: "melee",
+    label: FLYING_SWORD.cutKey,
+    minimumRangeCells: 1,
+    maximumRangeCells: 1,
+    accuracyPercent,
+    damageDice: 1,
+    damageDieSides: maximum - minimum + 1,
+    damageModifier: minimum - 1,
+    damageRange: defineDamageRange({ minimum, maximum, criticalMultiplier: 2 }),
+    requiresLineOfSight: true,
+    usesCover: false
+  };
+};
+var flyingSwordTacticSpec = (actorId) => ({
+  schemaVersion: 1,
+  id: makeStableId("tactic", [actorId, FLYING_SWORD.version, "over-the-line"]),
+  label: FLYING_SWORD.nameKey,
+  actionId: flyingSwordCutId(actorId),
+  attackPriorityScore: 1e5,
+  hitChanceWeight: 100,
+  distanceWeight: 100,
+  movementCostWeight: 1,
+  creatureClass: FLYING_SWORD.creatureClass
+});
+
+// src/floor/empty-champion-loose.ts
+function championLoosePiece(championId, piece, cellId) {
+  const construct = CHAMPION_PIECE_CONSTRUCT[piece], maximumHitPoints = EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.pieceHealth, actorId = championPieceActorId(championId, piece);
+  if (construct === "animated-armour") {
+    const p2 = ANIMATED_ARMOUR_ADAMS_PLACEHOLDERS;
+    return Object.freeze({ actorId, cellId, construct, movementAllowance: ANIMATED_ARMOUR_CORE.movementAllowance, visionCells: p2.visionCells, initiativeModifier: p2.initiativeModifier, evasion: p2.evasion, armor: p2.naturalArmor, maximumHitPoints });
+  }
+  const p = FLYING_SWORD_ADAMS_PLACEHOLDERS;
+  return Object.freeze({ actorId, cellId, construct, movementAllowance: FLYING_SWORD.movementAllowance, visionCells: p.visionCells, initiativeModifier: p.initiativeModifier, evasion: p.evasion, armor: p.armor, maximumHitPoints });
+}
+function championPieceStaticBody(actor4, units) {
+  if (actor4.championPiece === void 0) return void 0;
+  const piece = championLoosePiece(actor4.championPiece.from, actor4.championPiece.piece, actor4.occupiedCells[0]);
+  return Object.freeze({
+    id: piece.actorId,
+    faction: "hostile",
+    maximumHitPoints: units(piece.maximumHitPoints),
+    movementAllowance: piece.movementAllowance,
+    normalVisionRangeCells: piece.visionCells,
+    darkPerceptionRangeCells: piece.visionCells,
+    initiativeModifier: piece.initiativeModifier,
+    defense: Object.freeze({ evasion: piece.evasion, armor: piece.armor })
+  });
+}
+
 // src/floor/slime-split.ts
 var CONTINUATIONS = ["floor-turn-action-spent", "floor-turn-advanced", "floor-awaiting-hero", "floor-combat-ended", "floor-party-defeated"];
 function killedBy(event3) {
@@ -13065,6 +13384,72 @@ function slimeSplitEvent(definition4, state, parent) {
   }
   if (cells2.length === 0) throw new RangeError("A splitting slime has no free cell for its first half");
   return Object.freeze({ type: "floor-slime-split", parentId: parent.id, floorDepth: definition4.address.depth, children: Object.freeze(cells2.map((cellId, index) => Object.freeze({ actorId: slimeSplitChildId(parent.id, index), slime: into, cellId }))) });
+}
+var chebyshev2 = (definition4, from, to) => {
+  const a = footprintCell(definition4, from), b = footprintCell(definition4, to);
+  return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+};
+var CHAMPION_CONTINUATIONS = ["floor-turn-action-spent", "floor-turn-advanced", "floor-awaiting-hero", "floor-combat-ended", "floor-party-defeated"];
+var CHAMPION_STEPS = Object.freeze([[1, 0], [0, 1], [-1, 0], [0, -1]]);
+function appendChampionShed(definition4, state, events, projectionContext) {
+  if (!state.actors.some((a) => a.bigKit === EMPTY_CHAMPION.bigKit)) return;
+  for (let i = 0; i < events.length; i++) {
+    const hit = events[i];
+    if (hit.type !== "floor-attack-resolved" || !hit.hit || hit.damage < championShedLineIn(state.statHealth !== void 0) || hit.targetHitPointsAfter <= 0 || events.some((e) => e.type === "floor-champion-piece-shed" && e.previewId === hit.previewId)) continue;
+    const at4 = events.findIndex((e, j) => j > i && CHAMPION_CONTINUATIONS.includes(e.type)), insert = at4 < 0 ? events.length : at4;
+    const champion = applyFloorEvents(state, events.slice(0, i + 1), projectionContext).actors.find((a) => a.id === hit.targetId);
+    if (champion?.bigKit !== EMPTY_CHAMPION.bigKit || !champion.capable) continue;
+    const falling = [];
+    let projected = applyFloorEvents(state, events.slice(0, insert), projectionContext);
+    for (let n = 0; n < EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedsPerHit; n++) {
+      const now = projected.actors.find((a) => a.id === champion.id), piece = EMPTY_CHAMPION_SHED_ADAMS_PLACEHOLDERS.shedOrder[now.champion?.shed.length ?? 0];
+      if (piece === void 0) break;
+      const cellId = championLandingCell(definition4, projected, now, hit.attackerId);
+      const shed = Object.freeze({
+        type: "floor-champion-piece-shed",
+        championId: champion.id,
+        piece,
+        previewId: hit.previewId,
+        damage: hit.damage,
+        ...cellId === void 0 ? {} : { loose: championLoosePiece(champion.id, piece, cellId) }
+      });
+      falling.push(shed);
+      projected = applyFloorEvents(projected, [shed], projectionContext);
+    }
+    events.splice(insert, 0, ...falling);
+  }
+  appendChampionCollapse(state, events, projectionContext);
+}
+function appendChampionCollapse(state, events, projectionContext) {
+  const at4 = events.findIndex((e) => CHAMPION_CONTINUATIONS.includes(e.type)), insert = at4 < 0 ? events.length : at4, now = applyFloorEvents(state, events.slice(0, insert), projectionContext);
+  for (const champion of now.actors.filter((a) => a.bigKit === EMPTY_CHAMPION.bigKit && !a.capable && a.hitPoints === 0)) {
+    const fell = now.actors.filter((a) => a.championPiece?.from === champion.id && a.capable).map((a) => a.id);
+    if (fell.length === 0 || events.some((e) => e.type === "floor-champion-collapsed" && e.championId === champion.id)) continue;
+    const collapse = Object.freeze({ type: "floor-champion-collapsed", championId: champion.id, fell: Object.freeze(fell) });
+    events.splice(insert, 0, collapse);
+    const ended = events[insert + 1];
+    if (ended?.type === "floor-combat-ended" || ended?.type === "floor-party-defeated") {
+      const projected = applyFloorEvents(state, events.slice(0, insert + 1), projectionContext);
+      events[insert + 1] = combatContinuationEvent(projected, ended.type === "floor-combat-ended" ? ended.completedActorId : ended.completedActorId);
+    }
+  }
+}
+function championLandingCell(definition4, state, champion, attackerId) {
+  const view = composeFloorView(definition4, state), attacker = state.actors.find((a) => a.id === attackerId), own = new Set(champion.occupiedCells);
+  const broken = new Set((state.objects ?? []).filter((o) => o.hitPoints <= 0).map((o) => o.id)), pillars = new Set((state.tactical?.pillars ?? []).map((p) => p.cellId));
+  const objectCells = new Set((definition4.objects ?? []).filter((o) => !broken.has(o.id)).flatMap((o) => o.cellIds ?? [o.cellId]));
+  const candidates7 = [], seen = /* @__PURE__ */ new Set();
+  champion.occupiedCells.forEach((from, order) => {
+    const here = footprintCell(definition4, from);
+    CHAMPION_STEPS.forEach(([dx, dy], step) => {
+      const next = footprintCellAt(definition4, here.x + dx, here.y + dy);
+      if (next === void 0 || own.has(next.id) || seen.has(next.id) || view.boundaryBetween(from, next.id)?.kind !== "open" || view.cell(next.id).elevationFeet !== here.elevationFeet || !view.cell(next.id).walkable || view.occupant(next.id) !== void 0 || objectCells.has(next.id) || pillars.has(next.id)) return;
+      seen.add(next.id);
+      candidates7.push({ id: next.id, order, step, away: attacker === void 0 ? 0 : Math.min(...attacker.occupiedCells.map((c) => chebyshev2(definition4, c, next.id))) });
+    });
+  });
+  candidates7.sort((a, b) => a.away - b.away || a.order - b.order || a.step - b.step);
+  return candidates7[0]?.id;
 }
 
 // src/floor/persistent-aura-contact.ts
@@ -14477,6 +14862,7 @@ function resolveAttackCommand(definition4, state, command4, action3, rules4, pri
   const splits = events.length;
   random.push(...appendCubeEscapeOnHit(definition4, state, events, command4.attackerId, privateCampaignEntropy, randomSourceFactory, command4.id));
   appendSlimeSplits(definition4, state, events);
+  appendChampionShed(definition4, state, events);
   const completedState = events.some((e) => e.type === "floor-life-tap-contact") || events.length !== splits ? applyFloorEvents(state, events) : attackedState;
   const continuation = combatContinuationEvent(completedState, command4.attackerId);
   if (bonusAction === void 0 || continuation.type === "floor-combat-ended" || continuation.type === "floor-party-defeated") events.push(continuation);
@@ -19399,6 +19785,10 @@ function slimeBiteAction(kind, id3, version2) {
 function slimeTactic(kind, chaser6, id3, actionId) {
   return Object.freeze({ ...chaser6, id: id3, actionId, label: slimeActorRules(kind).nameKey, creatureClass: "other" });
 }
+function championPieceAction(construct, actorId) {
+  return defineAttackAction(construct === "animated-armour" ? animatedArmourSlamSpec(actorId) : flyingSwordCutSpec(actorId));
+}
+var championPieceTacticFields = (construct, actorId) => construct === "animated-armour" ? animatedArmourTacticSpec(actorId) : flyingSwordTacticSpec(actorId);
 
 // src/campaign/slime-halves.ts
 var chaserTactic;
@@ -19408,8 +19798,15 @@ function chaser() {
 function isSlimeHalf(actors, actorId) {
   return actors.some((parent) => parent.slime !== void 0 && [0, 1].some((index) => slimeSplitChildId(parent.id, index) === actorId));
 }
+function isBornInFight(actors, actorId) {
+  return isSlimeHalf(actors, actorId) || actors.find((a) => a.id === actorId)?.championPiece !== void 0;
+}
 function slimeHalfEnemy(floorId, actors, actorId, version2) {
   const actor4 = actors.find((a) => a.id === actorId);
+  if (actor4?.championPiece !== void 0) {
+    const construct = CHAMPION_PIECE_CONSTRUCT[actor4.championPiece.piece];
+    return Object.freeze({ action: championPieceAction(construct, actor4.id), tactic: defineEnemyTacticProfile(championPieceTacticFields(construct, actor4.id)) });
+  }
   if (actor4 === void 0 || !isSlimeActorKind(actor4.slime) || !isSlimeHalf(actors, actor4.id)) return void 0;
   const action3 = slimeBiteAction(actor4.slime, makeStableId("action", [floorId, "slime-half-bite", actor4.slime]), version2);
   return Object.freeze({ action: action3, tactic: defineEnemyTacticProfile(slimeTactic(actor4.slime, chaser(), makeStableId("tactic", [floorId, "slime-half-tactic", actor4.slime]), action3.id)) });
@@ -20191,7 +20588,8 @@ function leftSegmentSummary(record8) {
     hostiles2.set(key2(hostile), hostile);
   }
   const captain = fixture.captainBoss;
-  const boss = fixture.floorBoss ?? (captain === void 0 ? void 0 : { actorId: captain.actorId, floorDepth: captain.floorDepth, captive: null });
+  const champion = fixture.championBoss;
+  const boss = fixture.floorBoss ?? (captain !== void 0 ? { actorId: captain.actorId, floorDepth: captain.floorDepth, captive: null } : champion === void 0 ? void 0 : { actorId: champion.actorId, floorDepth: champion.floorDepth, captive: "none" });
   return Object.freeze({
     schemaVersion: 1,
     floorId: definition4.id,
@@ -25680,7 +26078,7 @@ function validateOwner(module, owner) {
       fixtures.add(owner.fixture);
     }
   }
-  const born = new Set(expected3.state.actors.map((a) => a.id)), half = (id3) => !born.has(id3) && isSlimeHalf(owner.state.actors, id3);
+  const born = new Set(expected3.state.actors.map((a) => a.id)), half = (id3) => !born.has(id3) && isBornInFight(owner.state.actors, id3);
   if (module.engineVersion === 1 && canonicalJson(owner.state.engine.bodyOrigins.filter((o) => !half(o.actorId))) !== canonicalJson(permanentBodyOrigins(expected3.state, owner.fixture.fighterId, owner, party))) throw new RangeError("Body origins changed their immutable owned fixture source");
   validateCampaignEquipment(owner);
   if (module.sex !== void 0 && canonicalJson(module.sex) !== canonicalJson(resolveFreshMeatSex(owner.privateEntropy, owner.campaignId, generation.bodyOrdinal)))
@@ -25696,12 +26094,15 @@ function validateOwner(module, owner) {
   if (canonicalJson(heroIds) !== canonicalJson([bodyId, ...companionIds].sort()) || owner.state.actors.some((actor4) => {
     const initial = expected3.state.actors.find((a) => a.id === actor4.id);
     if (initial === void 0) {
+      const piece = championPieceStaticBody(actor4, healthPointUnits);
+      if (piece !== void 0) return canonicalJson(staticActor(actor4)) !== canonicalJson(piece);
       if (!half(actor4.id) || !isSlimeActorKind(actor4.slime)) return true;
       const body = slimeBody(actor4.slime, actor4.id, actor4.occupiedCells.length === 0 ? [owner.fixture.definition.cells[0].id] : actor4.occupiedCells);
       return canonicalJson(staticActor(actor4)) !== canonicalJson(staticActor({ ...body, maximumHitPoints: body.maximumHitPoints * 100 }));
     }
     const hero2 = heroSource(actor4.id);
-    if (hero2 === void 0) return canonicalJson(staticActor(actor4)) !== canonicalJson(staticActor(initial));
+    const shedArmour = actor4.champion === void 0 ? initial : { ...initial, defense: { ...initial.defense, armor: championArmourAfter(initial.defense.armor, actor4.champion.shed.length) } };
+    if (hero2 === void 0) return canonicalJson(staticActor(actor4)) !== canonicalJson(staticActor(shedArmour));
     const fusion = "fusionLedger" in hero2 ? hero2.fusionLedger : void 0;
     const permanentBasis = { ...initial, ...campaignModifierBodyStats(
       hero2.character,
@@ -26081,6 +26482,11 @@ function bindCampaignUtilityPaidSources(save) {
   if (state.engine === void 0 || state.utilitySystem === void 0) throw new RangeError("Utility paid source cannot upgrade absent old capsule");
   const capsule = parseReviewedUtilityState(state.utilitySystem, state.engine.sourceId);
   return { ...state, utilitySystem: { ...capsule, scope: campaignUtilityBoundaryScope(save), paidSources: campaignUtilityPaidSources(save) } };
+}
+function campaignUtilityPaidSourcesMatch(save) {
+  const state = save.state;
+  if (state.utilitySystem === void 0 || state.engine === void 0) return true;
+  return canonicalJson(parseReviewedUtilityState(state.utilitySystem, state.engine.sourceId).paidSources) === canonicalJson(campaignUtilityPaidSources(save));
 }
 function assertCampaignUtilityPaidSources(save) {
   const state = save.state;
@@ -28075,7 +28481,7 @@ function foldCampaignCharacterAfterFloorReceipt(before, after, receipt3) {
   const pending2 = new Set(module.pendingDefeatedActorIds), rewarded = new Set(module.rewardedActorIds);
   for (const current of after.state.actors.filter((actor4) => actor4.faction === "hostile" && !actor4.capable && actor4.hitPoints === 0)) {
     const previous = before.state.actors.find((actor4) => actor4.id === current.id);
-    if (previous?.faction === "hostile" && previous.capable && !rewarded.has(current.id) && !isSlimeHalf(before.state.actors, current.id)) pending2.add(current.id);
+    if (previous?.faction === "hostile" && previous.capable && !rewarded.has(current.id) && !isBornInFight(before.state.actors, current.id)) pending2.add(current.id);
   }
   const completed = (usesTransitionSkillOffers(after) ? isCampaignSegmentEnded(after) : before.state.mode === "combat" && after.state.mode === "exploration" && receipt3.events.some((event3) => event3.type === "floor-combat-ended" && event3.reason !== "no-contact")) && after.state.actors.some((a) => a.id === module.actorId && a.capable);
   if (completed) {
@@ -32034,7 +32440,7 @@ function foldCampaignLootAfterFloorReceipt(before, after, receipt3) {
   for (const event3 of receipt3.events) {
     if (event3.type === "floor-attack-resolved" && byHero(event3.attackerId) && event3.targetDefeated || event3.type === "floor-tactical-impact" && byHero(event3.sourceActorId) && event3.hitPointsBefore > 0 && event3.hitPointsAfter === 0) {
       const prior = before.state.actors.find((actor4) => actor4.id === event3.targetId), current = after.state.actors.find((actor4) => actor4.id === event3.targetId);
-      if (prior?.faction === "hostile" && prior.capable && current !== void 0 && !current.capable && current.occupiedCells[0] !== void 0 && !isSlimeHalf(before.state.actors, prior.id) && // a split half drops nothing (slime-split.ts)
+      if (prior?.faction === "hostile" && prior.capable && current !== void 0 && !current.capable && current.occupiedCells[0] !== void 0 && !isBornInFight(before.state.actors, prior.id) && // a split half drops nothing (slime-split.ts)
       !after.state.architecture?.voidFalls?.some((fall) => fall.actorId === current.id))
         sources.push({ sourceKind: enemyLootSourceKind(prior, before.state.statHealth === void 0 ? 1 : 100), sourceId: event3.targetId, cellId: current.occupiedCells[0], ...prior.slimeDrop === void 0 ? {} : { slimeDrop: prior.slimeDrop } });
     } else if (event3.type === "floor-chest-opened" && byHero(event3.actorId)) {
@@ -34638,9 +35044,11 @@ function applyFloorEvents(state, events, projectionContext) {
     hazards = foldFightEndFuses(hazards, event3);
     if (closesTurn) actors = foldActorFocusEffects({ ...focusState, actors }, event3);
     switch (event3.type) {
-      // A dead slime whose birth seed splits it becomes two of the next size down (slime-actor.ts).
+      // A fight adds or brings down bodies: a slime splitting (slime-actor.ts), the empty champion's shed pieces and its fall (the same file; see its heading).
       case "floor-slime-split":
-        ({ actors, statHealth, engine, awareActorIds, initiative, turn, tactical: tactical3 } = foldSlimeSplit({ actors, statHealth, engine, awareActorIds, initiative, turn, tactical: tactical3 }, event3, withoutSlimePuddleOf));
+      case "floor-champion-piece-shed":
+      case "floor-champion-collapsed":
+        ({ actors, statHealth, engine, awareActorIds, initiative, turn, tactical: tactical3 } = foldBornBodies({ actors, statHealth, engine, awareActorIds, initiative, turn, tactical: tactical3 }, event3, withoutSlimePuddleOf));
         break;
       // The Lacquered Captain's fight (captain-fight.ts): the witch's heal, his whip, the Painter-Stainer's pot.
       case "floor-witch-healed":
@@ -37755,71 +38163,22 @@ function validateSlimeEncounterMix(fixture, privateEntropy) {
 }
 
 // src/floor/animated-armour.ts
-var ANIMATED_ARMOUR_ADAMS_PLACEHOLDERS = Object.freeze({
-  /** Armour of its own under the suit. Proposed 0: the suit is the whole body, so all its armour is the plate it wears. */
-  naturalArmor: 0,
-  /** Evasion of its own. Proposed 0, as every slime and the captain. */
-  evasion: 0,
-  /** Sight in cells. Proposed 8, the captain's and the Stringling's draft. */
-  visionCells: 8,
-  /** Initiative. Proposed -1: a little late, like its motion. */
-  initiativeModifier: -1,
-  /** The wall of steel: how far, in steps, it will leave the square it woke on. Proposed 2: it holds the aisle, not the room. */
-  holdRadiusCells: 2,
-  /** Each piece's craftsmanship (percent). Proposed 100, plain plate: the suit's armour is exactly its pieces' book armour. */
-  suitCraftsmanshipPercent: 100
-});
 var ANIMATED_ARMOUR = Object.freeze({
-  version: "animated-armour-v1",
-  id: "animated-armour",
-  nameKey: "enemy.animated-armour.name",
-  slamKey: "enemy.animated-armour.slam",
-  creatureClass: "construct",
-  floorDepth: 3,
-  /** The Floor 3 anchor slot (November 12 roster page). */
-  maximumHitPoints: 23,
-  slam: Object.freeze({ accuracyPercent: 75, minimum: 1, maximum: 4, perTurn: ATTACKS_PER_TURN["animated-armour"] }),
-  movementAllowance: 5,
+  ...ANIMATED_ARMOUR_CORE,
+  slam: Object.freeze({ ...ANIMATED_ARMOUR_CORE.slam, perTurn: ATTACKS_PER_TURN["animated-armour"] }),
   /** Its heavy armour: every worn slot but the head from the heavy family (the roster's "heavy"). */
   suitFamily: "armor-heavy",
   /** The slots its suit fills. No helm: its head is the enchanted crystal that works it, which shatters on its death, and it drops
    * only the pieces it visibly wears (Adam, November 17: "only drop armor that the animated armor has, the crystal should shatter
    * on death"). */
-  suitSlots: Object.freeze(WORN_ARMOR_SLOTS.filter((slot2) => slot2 !== "helm")),
-  heightMetres: 1.75
+  suitSlots: Object.freeze(WORN_ARMOR_SLOTS.filter((slot2) => slot2 !== "helm"))
 });
-var animatedArmourSlamId = (actorId) => makeStableId("action", [actorId, ANIMATED_ARMOUR.version, "slam"]);
 function animatedArmourSlam(actorId) {
   parseStableId(actorId, "actor");
-  const { accuracyPercent, minimum, maximum } = ANIMATED_ARMOUR.slam;
-  return defineAttackAction({
-    schemaVersion: 3,
-    id: animatedArmourSlamId(actorId),
-    kind: "melee",
-    label: ANIMATED_ARMOUR.slamKey,
-    minimumRangeCells: 1,
-    maximumRangeCells: 1,
-    accuracyPercent,
-    damageDice: 1,
-    damageDieSides: maximum - minimum + 1,
-    damageModifier: minimum - 1,
-    damageRange: defineDamageRange({ minimum, maximum, criticalMultiplier: 2 }),
-    requiresLineOfSight: true,
-    usesCover: false
-  });
+  return defineAttackAction(animatedArmourSlamSpec(actorId));
 }
 function animatedArmourTactic(actorId) {
-  return defineEnemyTacticProfile({
-    schemaVersion: 1,
-    id: makeStableId("tactic", [actorId, ANIMATED_ARMOUR.version, "wall-of-steel"]),
-    label: ANIMATED_ARMOUR.nameKey,
-    actionId: animatedArmourSlamId(actorId),
-    attackPriorityScore: 1e5,
-    hitChanceWeight: 100,
-    distanceWeight: 20,
-    movementCostWeight: 8,
-    creatureClass: ANIMATED_ARMOUR.creatureClass
-  });
+  return defineEnemyTacticProfile(animatedArmourTacticSpec(actorId));
 }
 var animatedArmourPieceId = (actorId, slot2) => makeStableId("item", [actorId, ANIMATED_ARMOUR.version, "suit", slot2]);
 function rollAnimatedArmourSuit(privateEntropy, actorId, floorDepth2, pool2) {
@@ -37918,65 +38277,13 @@ function flyingSwordBladeRows(pool2, kitSwordIds = KIT_SWORD_DEFINITION_IDS) {
 }
 
 // src/floor/flying-sword.ts
-var FLYING_SWORD_ADAMS_PLACEHOLDERS = Object.freeze({
-  /** "Hard to hit": its armour (points off a hero's hit chance). Proposed 10, one heavy chest plate's armour. */
-  armor: 10,
-  /** Evasion. Proposed 0, as every slime and the captain. */
-  evasion: 0,
-  visionCells: 8,
-  /** Initiative. Proposed +2: it is quick. */
-  initiativeModifier: 2,
-  /** A Rare sword's health, as a percent of its own (lane flying-sword-loot, November 18; Monsters and Bosses, "November 17 — a beaten
-   * sword breaks its spell and drops as loot": "about one and a half times the health, to tune in playtest"). Proposed 150. */
-  rareHealthPercent: 150
-});
 var flyingSwordMaximumHitPoints = (rarity) => rarity === "Rare" ? Math.round(FLYING_SWORD.maximumHitPoints * FLYING_SWORD_ADAMS_PLACEHOLDERS.rareHealthPercent / 100) : FLYING_SWORD.maximumHitPoints;
-var FLYING_SWORD = Object.freeze({
-  version: "flying-sword-v1",
-  id: "flying-sword",
-  nameKey: "enemy.flying-sword.name",
-  cutKey: "enemy.flying-sword.cut",
-  creatureClass: "construct",
-  floorDepth: 3,
-  /** The Floor 3 skirmisher slot (November 12 roster page). */
-  maximumHitPoints: 12,
-  cut: Object.freeze({ accuracyPercent: 70, minimum: 2, maximum: 9 }),
-  movementAllowance: 10,
-  /** Flies: ground hazards (trails, rubble, gaps) never touch it and it passes over other figures; it never ends on one. */
-  flight: Object.freeze({ ignoresGroundHazards: true, passesOverFigures: true })
-});
-var flyingSwordCutId = (actorId) => makeStableId("action", [actorId, FLYING_SWORD.version, "cut"]);
 function flyingSwordCut(actorId) {
   parseStableId(actorId, "actor");
-  const { accuracyPercent, minimum, maximum } = FLYING_SWORD.cut;
-  return defineAttackAction({
-    schemaVersion: 3,
-    id: flyingSwordCutId(actorId),
-    kind: "melee",
-    label: FLYING_SWORD.cutKey,
-    minimumRangeCells: 1,
-    maximumRangeCells: 1,
-    accuracyPercent,
-    damageDice: 1,
-    damageDieSides: maximum - minimum + 1,
-    damageModifier: minimum - 1,
-    damageRange: defineDamageRange({ minimum, maximum, criticalMultiplier: 2 }),
-    requiresLineOfSight: true,
-    usesCover: false
-  });
+  return defineAttackAction(flyingSwordCutSpec(actorId));
 }
 function flyingSwordTactic(actorId) {
-  return defineEnemyTacticProfile({
-    schemaVersion: 1,
-    id: makeStableId("tactic", [actorId, FLYING_SWORD.version, "over-the-line"]),
-    label: FLYING_SWORD.nameKey,
-    actionId: flyingSwordCutId(actorId),
-    attackPriorityScore: 1e5,
-    hitChanceWeight: 100,
-    distanceWeight: 100,
-    movementCostWeight: 1,
-    creatureClass: FLYING_SWORD.creatureClass
-  });
+  return defineEnemyTacticProfile(flyingSwordTacticSpec(actorId));
 }
 var FLYING_SWORD_FAMILIES = Object.freeze(["sword", "greatsword"]);
 var FLYING_SWORD_LEFT_OUT = Object.freeze(["item-definition_8e237af999d782d7"]);
@@ -38377,21 +38684,22 @@ function validateFloorBoss(fixture) {
   if (fixture.state.actors.some((a) => a.faction === "hostile" && a.id !== id3) || (fixture.additionalEnemies?.length ?? 0) > 0) throw new RangeError("The boss holds its room alone");
 }
 var CAPTAIN_CAPTIVES = "witch-and-painter";
+var NO_CAPTIVE = "none";
 function parseCampaignBossKills(value) {
   const r = jsonRecord(value, ["schemaVersion", "kills"]);
   if (r.schemaVersion !== 1) throw new RangeError("Unknown boss kill record");
   const kills = jsonList(r.kills).map((v) => {
     const repainted = v !== null && typeof v === "object" && Object.hasOwn(v, "repaints");
     const k = jsonRecord(v, ["floorDepth", "floorId", "actorId", "freed", "revision", ...repainted ? ["repaints"] : []]);
-    if (k.freed !== FLOOR_ONE_BOSS.captive && k.freed !== CAPTAIN_CAPTIVES || repainted !== (k.freed === CAPTAIN_CAPTIVES)) throw new RangeError("Invalid boss kill");
+    if (k.freed !== FLOOR_ONE_BOSS.captive && k.freed !== CAPTAIN_CAPTIVES && k.freed !== NO_CAPTIVE || repainted !== (k.freed === CAPTAIN_CAPTIVES)) throw new RangeError("Invalid boss kill");
     return Object.freeze({ floorDepth: jsonInteger(k.floorDepth, 1), floorId: parseStableId(k.floorId, "floor"), actorId: parseStableId(k.actorId, "actor"), freed: k.freed, revision: jsonInteger(k.revision), ...repainted ? { repaints: parseCaptainRepaints(k.repaints) } : {} });
   });
   uniqueValues(kills.map((k) => k.floorDepth));
   return Object.freeze({ schemaVersion: 1, kills: Object.freeze(kills) });
 }
 function bossOf(fixture) {
-  const cube = fixture?.floorBoss, captain = fixture?.captainBoss;
-  return cube !== void 0 ? cube : captain === void 0 ? void 0 : { actorId: captain.actorId, floorDepth: captain.floorDepth, captive: CAPTAIN_CAPTIVES };
+  const cube = fixture?.floorBoss, captain = fixture?.captainBoss, champion = fixture?.championBoss;
+  return cube !== void 0 ? cube : captain !== void 0 ? { actorId: captain.actorId, floorDepth: captain.floorDepth, captive: CAPTAIN_CAPTIVES } : champion === void 0 ? void 0 : { actorId: champion.actorId, floorDepth: champion.floorDepth, captive: NO_CAPTIVE };
 }
 function bornBoss(owner) {
   return bossOf(owner.fixture) ?? bossOf(owner.precision?.currentTemplate ?? owner.precision?.template);
@@ -38439,45 +38747,6 @@ function campaignRecordedBossFloors(owner) {
 }
 function campaignBlacksmithRescued(owner, deepestFloor) {
   return owner.bossKills === void 0 ? deepestFloor > FLOOR_ONE_BOSS.floorDepth : owner.bossKills.kills.some((k) => k.floorDepth === FLOOR_ONE_BOSS.floorDepth && k.freed === "blacksmith");
-}
-
-// src/floor/empty-champion-data.ts
-var EMPTY_CHAMPION_ADAMS_PLACEHOLDERS = Object.freeze({
-  /** Its health for one to four heroes entering the room. Proposed 30, 52, 72, 90: the captain's table plus about a third. */
-  healthByPartySize: Object.freeze([0, 30, 52, 72, 90]),
-  /** Its plate. Proposed 4, one over the captain. */
-  armor: 4,
-  /** Evasion of its own. Proposed 0, as every slime, the captain and the animated armour. */
-  evasion: 0,
-  /** Its lumbering move, in squares. Proposed 3: half a hero's step rate (Adam, November 17: "he isn't lumbering at all"). */
-  movementAllowance: 3,
-  /** Sight in cells. Proposed 8, the captain's and the animated armour's. */
-  visionCells: 8,
-  /** Initiative. Proposed -2: slow and heavy, later than the animated armour's -1. */
-  initiativeModifier: -2,
-  /** Its great-sword strike: one a turn, slow and heavy. Proposed 70%; flat 8 to 14 since lane backlog-4-10 (was 2d8+2, 4 to 18; same average 11). */
-  strike: Object.freeze({ accuracyPercent: 70, damageModifier: 2, damageRange: Object.freeze({ minimum: 6, maximum: 12, criticalMultiplier: 2 }) })
-});
-var EMPTY_CHAMPION = Object.freeze({
-  version: "empty-champion-v1",
-  id: "empty-champion",
-  /** The kind Godot draws it as (big-kit-kinds.json). */
-  bigKit: "empty-champion",
-  footprint: "2x2",
-  nameKey: "enemy.empty-champion.name",
-  strikeKey: "enemy.empty-champion.strike",
-  creatureClass: "construct",
-  floorDepth: 3
-});
-var BIG_KIT_KINDS = Object.freeze([EMPTY_CHAMPION.bigKit]);
-function parseBigKitKind(value) {
-  if (!BIG_KIT_KINDS.includes(value)) throw new RangeError("Unknown big kit kind");
-  return value;
-}
-function emptyChampionHealth(partySize) {
-  const health2 = EMPTY_CHAMPION_ADAMS_PLACEHOLDERS.healthByPartySize[partySize];
-  if (!Number.isSafeInteger(partySize) || partySize < 1 || health2 === void 0) throw new RangeError("The champion is born for one to four heroes");
-  return health2;
 }
 
 // src/campaign/champion-boss-record.ts
@@ -38539,6 +38808,20 @@ function validateChampionBoss(fixture) {
     throw new RangeError("The champion differs from its birth");
 }
 var championAddedCount = (fixture) => fixture.championBoss === void 0 ? 0 : 1;
+function validateChampionFight(actors) {
+  const champions = actors.filter((a) => a.bigKit === EMPTY_CHAMPION.bigKit), pieces2 = actors.filter((a) => a.championPiece !== void 0);
+  for (const champion of champions) {
+    const shed = champion.champion === void 0 ? [] : parseChampionShed(champion.champion).shed;
+    if (champion.defense.armor !== championArmourAfter(EMPTY_CHAMPION_ADAMS_PLACEHOLDERS.armor, shed.length)) throw new RangeError("The champion's armour follows the pieces it has shed");
+  }
+  const seen = /* @__PURE__ */ new Set();
+  for (const actor4 of pieces2) {
+    const mark = parseChampionPiece(actor4.championPiece), from = champions.find((c) => c.id === mark.from), key5 = `${mark.from}/${mark.piece}`;
+    if (from === void 0 || from.champion === void 0 || !parseChampionShed(from.champion).shed.includes(mark.piece) || seen.has(key5)) throw new RangeError("A loose piece names the champion that shed it, once");
+    seen.add(key5);
+    if (actor4.id !== championPieceActorId(from.id, mark.piece) || actor4.faction !== "hostile" || actor4.construct !== CHAMPION_PIECE_CONSTRUCT[mark.piece] || actor4.occupiedCells.length > 1) throw new RangeError("A loose piece is its own construct on one square");
+  }
+}
 
 // src/campaign/hero-traits.ts
 var common = (id3, excludes = [], extra = {}) => Object.freeze({ id: id3, rarity: Object.freeze({ kind: "common", weight: 1 }), excludes: Object.freeze([...excludes]), ...extra });
@@ -41061,7 +41344,8 @@ function validateFloorAggregate(result) {
   if (result.state.clock.tick < fixture.state.clock.tick) throw new RangeError("Campaign clock precedes its accepted fixture");
   const actorIds = new Set(fixture.state.actors.map((actor4) => actor4.id));
   const halves = result.state.actors.filter((actor4) => !actorIds.has(actor4.id));
-  if (result.state.actors.length - halves.length !== actorIds.size || halves.some((actor4) => !isSlimeHalf(result.state.actors, actor4.id))) throw new RangeError("Campaign actor roster changed outside a supported command");
+  if (result.state.actors.length - halves.length !== actorIds.size || halves.some((actor4) => !isBornInFight(result.state.actors, actor4.id))) throw new RangeError("Campaign actor roster changed outside a supported command");
+  validateChampionFight(result.state.actors);
   const route = fixture.segmentPrototype?.routeChoice;
   if (route) {
     parseCampaignRouteChoice(route);
@@ -41953,6 +42237,12 @@ var actorShape = (hp) => shape({
   footprint: optional(literal("2x2")),
   bigKit: optional((v) => {
     parseBigKitKind(v);
+  }),
+  champion: optional((v) => {
+    parseChampionShed(v);
+  }),
+  championPiece: optional((v) => {
+    parseChampionPiece(v);
   })
 });
 var location = (v, p) => {
@@ -42548,6 +42838,12 @@ var eventShapes = {
   },
   "floor-slime-split": (value) => {
     parseSlimeSplit(value);
+  },
+  "floor-champion-piece-shed": (value) => {
+    parseChampionPieceShed(value);
+  },
+  "floor-champion-collapsed": (value) => {
+    parseChampionCollapsed(value);
   },
   "floor-slime-swallowed": (value) => {
     parseSlimeSwallowed(value);
@@ -60710,6 +61006,7 @@ function createReviewedUtilityAbility(ability) {
   function project2(save, { cardEffect, label: label3, visibleActorIds }) {
     if (cardEffect !== void 0 || !save.character?.content.skills.some((s) => String(s.effect) === key5 && save.character?.reviewedRanks?.learned.some((r) => r.skillId === s.id))) return void 0;
     if (save.precision?.engineVersion !== 1 || save.state.engine === void 0 || save.state.utilitySystem === void 0) return [];
+    if (!campaignUtilityPaidSourcesMatch(save)) return [];
     assertCampaignUtilityPaidSources(save);
     const capsule = parseReviewedUtilityState(save.state.utilitySystem, save.state.engine.sourceId), paid = capsule.paidSources.find((p) => p.actorId === save.fixture.fighterId && p.ability === ability);
     if (paid === void 0) return [];
