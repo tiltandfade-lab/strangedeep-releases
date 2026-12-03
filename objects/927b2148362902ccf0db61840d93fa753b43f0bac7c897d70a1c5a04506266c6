@@ -1,0 +1,90 @@
+{
+  "lane": "meshy-batch2-land",
+  "date": "2026-12-02",
+  "prop": "cot",
+  "script": "tools/world-paint/bake_base_map.py",
+  "blender": "5.2.2 LTS",
+  "runtime": {
+    "path": "godot/assets/level-props/cot.glb",
+    "sha256": "8c758301d21d2e7d5980412434359f55b20c02fd6575c4de3520cfe5823c3e41",
+    "parts": [
+      "prop_cot_cloth",
+      "prop_cot_darkwood",
+      "prop_cot_wood"
+    ],
+    "triangles": 708
+  },
+  "meshy": {
+    "path": "source-assets/meshy/room-props-retexture/2026-11-19-batch2/cot/2026-11-19/provider-source/Meshy_AI__1119164234_texture.glb",
+    "sha256": "50e4fd67cf60d1f46640f85861eb4bcdd5fe6a42d5fd826c61bbbfbb57fe152d",
+    "triangles": 708,
+    "map": "Image_0",
+    "mapSize": [
+      2048,
+      2048
+    ]
+  },
+  "boundsMisfitMetres": 0.0,
+  "fit": {
+    "scale": 1.08,
+    "axisScales": [
+      1.08,
+      1.08,
+      1.08
+    ],
+    "offsetMetres": [
+      0.0,
+      0.0,
+      0.1975
+    ]
+  },
+  "status": "pending review (docs/GODOT-MATERIAL-QUALITY.md: registration is not acceptance)",
+  "uv": {
+    "layout": "new atlas",
+    "overlap": null,
+    "why": "our mesh has no UV map"
+  },
+  "weldedCorners": {
+    "prop_cot_cloth": 348,
+    "prop_cot_darkwood": 992,
+    "prop_cot_wood": 408
+  },
+  "fillColour": [
+    0.2845,
+    0.2414,
+    0.2001
+  ],
+  "nearTexelShare": 0.7399,
+  "nearExtrusionMetres": 0.002,
+  "grazing": {
+    "ourTexels": 775858,
+    "grazingTexels": 1119,
+    "share": 0.0014,
+    "patchAt": [
+      288,
+      624
+    ],
+    "patchSize": 192,
+    "grazeCos": 0.8
+  },
+  "method": "bake: our parts unwrapped into one Smart UV Project atlas, the Meshy map baked onto it selected-to-active (emission, Cycles CPU, 4 samples)",
+  "gapMetres": {
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "vertices": 2124
+  },
+  "cageExtrusionMetres": 0.002,
+  "maxRayDistanceMetres": 0.004,
+  "outputs": {
+    "glb": {
+      "path": "godot/assets/world-paint/base-maps/cot/cot-uv.glb",
+      "sha256": "4cc2cd836c28598062a8fe70589d39a3fa381e59c17bdf15c6854a62ca8d461b"
+    },
+    "map": {
+      "path": "godot/assets/world-paint/base-maps/cot/cot-base.png",
+      "sha256": "f7e6061232f9b95fd37e0c1a75548d4802047af2b420e1f4fb87ef13e0a13c63",
+      "size": 1024
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "lane": "meshy-batch2-land",
+  "date": "2026-12-02",
+  "prop": "workbench",
+  "script": "tools/world-paint/bake_base_map.py",
+  "blender": "5.2.2 LTS",
+  "runtime": {
+    "path": "godot/assets/level-props/workbench.glb",
+    "sha256": "1fded6e92c172c81404e673fa15676d98c2d69b6ca18f28a9943f89d7a6dead5",
+    "parts": [
+      "prop_workbench_darkwood",
+      "prop_workbench_iron",
+      "prop_workbench_wood"
+    ],
+    "triangles": 1660
+  },
+  "meshy": {
+    "path": "source-assets/meshy/room-props-retexture/2026-11-19-batch2/workbench/2026-11-19/provider-source/Meshy_AI__1119164010_texture.glb",
+    "sha256": "50328d2098092c0700d236cdd0b372c21baf674c1afc72262a7e91526e5ca0d1",
+    "triangles": 1660,
+    "map": "Image_0",
+    "mapSize": [
+      2048,
+      2048
+    ]
+  },
+  "boundsMisfitMetres": 0.0,
+  "fit": {
+    "scale": 1.37,
+    "axisScales": [
+      1.37,
+      1.37,
+      1.37
+    ],
+    "offsetMetres": [
+      0.0,
+      -0.042,
+      0.4865
+    ]
+  },
+  "status": "pending review (docs/GODOT-MATERIAL-QUALITY.md: registration is not acceptance)",
+  "uv": {
+    "layout": "new atlas",
+    "overlap": null,
+    "why": "our mesh has no UV map"
+  },
+  "weldedCorners": {
+    "prop_workbench_darkwood": 2908,
+    "prop_workbench_iron": 148,
+    "prop_workbench_wood": 1044
+  },
+  "fillColour": [
+    0.3467,
+    0.2579,
+    0.1723
+  ],
+  "nearTexelShare": 0.713,
+  "nearExtrusionMetres": 0.002,
+  "grazing": {
+    "ourTexels": 747627,
+    "grazingTexels": 35894,
+    "share": 0.048,
+    "patchAt": [
+      84,
+      228
+    ],
+    "patchSize": 48,
+    "grazeCos": 0.8
+  },
+  "method": "bake: our parts unwrapped into one Smart UV Project atlas, the Meshy map baked onto it selected-to-active (emission, Cycles CPU, 4 samples)",
+  "gapMetres": {
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "vertices": 4980
+  },
+  "cageExtrusionMetres": 0.002,
+  "maxRayDistanceMetres": 0.004,
+  "outputs": {
+    "glb": {
+      "path": "godot/assets/world-paint/base-maps/workbench/workbench-uv.glb",
+      "sha256": "d0750de37cc95645f244c98472d08e2fbf0adaf944dcf5d99efc2168231f0074"
+    },
+    "map": {
+      "path": "godot/assets/world-paint/base-maps/workbench/workbench-base.png",
+      "sha256": "662e363e58749e69f4de81f37a73cade1a72c4635966d64f50ffbd7e40d13b31",
+      "size": 1024
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "lane": "meshy-batch2-land",
+  "date": "2026-12-02",
+  "prop": "ws-bench",
+  "script": "tools/world-paint/bake_base_map.py",
+  "blender": "5.2.2 LTS",
+  "runtime": {
+    "path": "godot/assets/level-props/ws-bench.glb",
+    "sha256": "195c43c318a76b3f8f12b604af4d1e10d09c66650cba7a36ce2af1f6d853696f",
+    "parts": [
+      "prop_ws-bench_clay",
+      "prop_ws-bench_darkstone",
+      "prop_ws-bench_darkwood",
+      "prop_ws-bench_iron",
+      "prop_ws-bench_wood"
+    ],
+    "triangles": 1576
+  },
+  "meshy": {
+    "path": "source-assets/meshy/room-props-retexture/2026-11-19-batch2/ws-bench/2026-11-19/provider-source/Meshy_AI__1120001405_texture.glb",
+    "sha256": "d6a95f72e2ff5b75f4a74d42e1632c5b13724b3663fb930a7f43ce9426f834dd",
+    "triangles": 1576,
+    "map": "Image_0",
+    "mapSize": [
+      2048,
+      2048
+    ]
+  },
+  "boundsMisfitMetres": 0.0,
+  "fit": {
+    "scale": 0.65,
+    "axisScales": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "offsetMetres": [
+      0.0,
+      0.00203,
+      0.40243
+    ]
+  },
+  "status": "pending review (docs/GODOT-MATERIAL-QUALITY.md: registration is not acceptance)",
+  "uv": {
+    "layout": "new atlas",
+    "overlap": null,
+    "why": "our mesh has no UV map"
+  },
+  "weldedCorners": {
+    "prop_ws-bench_clay": 468,
+    "prop_ws-bench_darkstone": 484,
+    "prop_ws-bench_darkwood": 268,
+    "prop_ws-bench_iron": 268,
+    "prop_ws-bench_wood": 2430
+  },
+  "fillColour": [
+    0.3258,
+    0.264,
+    0.203
+  ],
+  "nearTexelShare": 0.7685,
+  "nearExtrusionMetres": 0.002,
+  "grazing": {
+    "ourTexels": 805798,
+    "grazingTexels": 44937,
+    "share": 0.0558,
+    "patchAt": [
+      48,
+      240
+    ],
+    "patchSize": 192,
+    "grazeCos": 0.8
+  },
+  "method": "bake: our parts unwrapped into one Smart UV Project atlas, the Meshy map baked onto it selected-to-active (emission, Cycles CPU, 4 samples)",
+  "gapMetres": {
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "vertices": 4728
+  },
+  "cageExtrusionMetres": 0.002,
+  "maxRayDistanceMetres": 0.004,
+  "outputs": {
+    "glb": {
+      "path": "godot/assets/world-paint/base-maps/ws-bench/ws-bench-uv.glb",
+      "sha256": "f8861e7a8b8c2778032f20b400968f79cbeb3af73687cb6457b23f723f2ca9f9"
+    },
+    "map": {
+      "path": "godot/assets/world-paint/base-maps/ws-bench/ws-bench-base.png",
+      "sha256": "6e86533050d6237950a11fca19e27afb78831e348efcc3df596887facf62422a",
+      "size": 1024
+    }
+  }
+}

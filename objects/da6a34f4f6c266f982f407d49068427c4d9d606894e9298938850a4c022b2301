@@ -1,0 +1,88 @@
+{
+  "lane": "meshy-batch2-land",
+  "date": "2026-12-02",
+  "prop": "bench",
+  "script": "tools/world-paint/bake_base_map.py",
+  "blender": "5.2.2 LTS",
+  "runtime": {
+    "path": "godot/assets/level-props/bench.glb",
+    "sha256": "b9a9a3a64d2dc38878990773e531af211d4b6db072f6723ad7decc1d7f1ddf09",
+    "parts": [
+      "prop_bench_darkwood",
+      "prop_bench_wood"
+    ],
+    "triangles": 1380
+  },
+  "meshy": {
+    "path": "source-assets/meshy/room-props-retexture/2026-11-19-batch2/bench/2026-11-19/provider-source/Meshy_AI__1119163926_texture.glb",
+    "sha256": "7cfb1405f662bc4dd70c8203af1a24ab7bfff7e10d15a8c911bc3a68b9814640",
+    "triangles": 1380,
+    "map": "Image_0",
+    "mapSize": [
+      2048,
+      2048
+    ]
+  },
+  "boundsMisfitMetres": 0.0,
+  "fit": {
+    "scale": 1.37,
+    "axisScales": [
+      1.37,
+      1.37,
+      1.37
+    ],
+    "offsetMetres": [
+      0.0,
+      0.0,
+      0.2415
+    ]
+  },
+  "status": "pending review (docs/GODOT-MATERIAL-QUALITY.md: registration is not acceptance)",
+  "uv": {
+    "layout": "new atlas",
+    "overlap": null,
+    "why": "our mesh has no UV map"
+  },
+  "weldedCorners": {
+    "prop_bench_darkwood": 2716,
+    "prop_bench_wood": 696
+  },
+  "fillColour": [
+    0.3107,
+    0.2319,
+    0.1586
+  ],
+  "nearTexelShare": 0.7776,
+  "nearExtrusionMetres": 0.002,
+  "grazing": {
+    "ourTexels": 815352,
+    "grazingTexels": 36880,
+    "share": 0.0452,
+    "patchAt": [
+      96,
+      132
+    ],
+    "patchSize": 48,
+    "grazeCos": 0.8
+  },
+  "method": "bake: our parts unwrapped into one Smart UV Project atlas, the Meshy map baked onto it selected-to-active (emission, Cycles CPU, 4 samples)",
+  "gapMetres": {
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "vertices": 4140
+  },
+  "cageExtrusionMetres": 0.002,
+  "maxRayDistanceMetres": 0.00401,
+  "outputs": {
+    "glb": {
+      "path": "godot/assets/world-paint/base-maps/bench/bench-uv.glb",
+      "sha256": "96135b0a1b29cc47e2a2eea3ca87d174f211a92e094a4039ce17dad4858c5db1"
+    },
+    "map": {
+      "path": "godot/assets/world-paint/base-maps/bench/bench-base.png",
+      "sha256": "dd351207800e113e44c8a5cfa14a57eebd4d141cbbac10f7a240d49382879e79",
+      "size": 1024
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "lane": "meshy-base",
+  "date": "2026-11-19",
+  "what": "The world paint's base colour maps (design-notebook Dressing, 'November 19 — Meshy textures under the rolled paint'). One row per prop mesh that takes a hand-painted colour map as its base: glb is the prop's GLB with the map's UVs added (tools/world-paint/bake_base_map.py writes it, with the map and provenance.json, into godot/assets/world-paint/base-maps/<mesh>/), map the 2K colour map. A row draws in play only when live is true; adding a Codex texture is a new row and a bake, never code. Every row is pending review under docs/GODOT-MATERIAL-QUALITY.md: registration is not acceptance and renews no approval fingerprint.",
+  "stretchLimit": 1.5,
+  "stretchLimitWhy": "Past 1.5 times its baked size along an axis a hand-painted map reads as smeared at the game camera; past it the map repeats along that axis, mirrored, at its own density (WorldPaint.BaseMaps.cs).",
+  "layer": 0.5,
+  "relief": 1.0,
+  "maps": {
+    "pew-stone": {
+      "glb": "res://assets/world-paint/base-maps/pew-stone/pew-stone-uv.glb",
+      "map": "res://assets/world-paint/base-maps/pew-stone/pew-stone-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/pew-stone/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "sarcophagus": {
+      "glb": "res://assets/world-paint/base-maps/sarcophagus/sarcophagus-uv.glb",
+      "map": "res://assets/world-paint/base-maps/sarcophagus/sarcophagus-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/sarcophagus/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "sarcophagus-open": {
+      "glb": "res://assets/world-paint/base-maps/sarcophagus-open/sarcophagus-open-uv.glb",
+      "map": "res://assets/world-paint/base-maps/sarcophagus-open/sarcophagus-open-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/sarcophagus-open/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "wd-coffin-shut": {
+      "glb": "res://assets/world-paint/base-maps/wd-coffin-shut/wd-coffin-shut-uv.glb",
+      "map": "res://assets/world-paint/base-maps/wd-coffin-shut/wd-coffin-shut-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/coffin-shut/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py against the lane weekend-dressing mesh now on trunk (same file hash). Not live until Adam looks."
+    },
+    "wd-coffin-open": {
+      "glb": "res://assets/world-paint/base-maps/wd-coffin-open/wd-coffin-open-uv.glb",
+      "map": "res://assets/world-paint/base-maps/wd-coffin-open/wd-coffin-open-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/coffin-open/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py against the lane weekend-dressing mesh now on trunk (same file hash). Not live until Adam looks."
+    },
+    "wd-grave-rounded": {
+      "glb": "res://assets/world-paint/base-maps/wd-grave-rounded/wd-grave-rounded-uv.glb",
+      "map": "res://assets/world-paint/base-maps/wd-grave-rounded/wd-grave-rounded-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/grave-rounded/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py against the lane weekend-dressing mesh now on trunk (same file hash). Not live until Adam looks."
+    },
+    "wd-grave-squared": {
+      "glb": "res://assets/world-paint/base-maps/wd-grave-squared/wd-grave-squared-uv.glb",
+      "map": "res://assets/world-paint/base-maps/wd-grave-squared/wd-grave-squared-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/grave-squared/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py against the lane weekend-dressing mesh now on trunk (same file hash). Not live until Adam looks."
+    },
+    "wd-candelabrum": {
+      "glb": "res://assets/world-paint/base-maps/wd-candelabrum/wd-candelabrum-uv.glb",
+      "map": "res://assets/world-paint/base-maps/wd-candelabrum/wd-candelabrum-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19/candelabrum/, lane meshy-retexture-trial), baked onto our UVs by tools/world-paint/bake_base_map.py against the lane weekend-dressing mesh now on trunk (same file hash). Not live until Adam looks."
+    },
+    "lectern": {
+      "glb": "res://assets/world-paint/base-maps/lectern/lectern-uv.glb",
+      "map": "res://assets/world-paint/base-maps/lectern/lectern-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of the archive lectern (source-assets/meshy/room-props-retexture/2026-11-19/archive-lectern/, lane meshy-retexture-trial), baked onto the rolled level prop that draws in its place with the level props' gate open, by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "bench": {
+      "glb": "res://assets/world-paint/base-maps/bench/bench-uv.glb",
+      "map": "res://assets/world-paint/base-maps/bench/bench-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/bench/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/bench.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "cage-open": {
+      "glb": "res://assets/world-paint/base-maps/cage-open/cage-open-uv.glb",
+      "map": "res://assets/world-paint/base-maps/cage-open/cage-open-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/cage-open/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/cage-open.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "cage": {
+      "glb": "res://assets/world-paint/base-maps/cage/cage-uv.glb",
+      "map": "res://assets/world-paint/base-maps/cage/cage-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/cage/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/cage.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-a-frame": {
+      "glb": "res://assets/world-paint/base-maps/camp-a-frame/camp-a-frame-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-a-frame/camp-a-frame-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-a-frame/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-a-frame.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-bellows": {
+      "glb": "res://assets/world-paint/base-maps/camp-bellows/camp-bellows-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-bellows/camp-bellows-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-bellows/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-bellows.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-forge": {
+      "glb": "res://assets/world-paint/base-maps/camp-forge/camp-forge-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-forge/camp-forge-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-forge/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-forge.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-grindstone": {
+      "glb": "res://assets/world-paint/base-maps/camp-grindstone/camp-grindstone-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-grindstone/camp-grindstone-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-grindstone/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-grindstone.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-lean-to": {
+      "glb": "res://assets/world-paint/base-maps/camp-lean-to/camp-lean-to-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-lean-to/camp-lean-to-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-lean-to/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-lean-to.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-log-seat": {
+      "glb": "res://assets/world-paint/base-maps/camp-log-seat/camp-log-seat-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-log-seat/camp-log-seat-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-log-seat/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-log-seat.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-pavilion": {
+      "glb": "res://assets/world-paint/base-maps/camp-pavilion/camp-pavilion-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-pavilion/camp-pavilion-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-pavilion/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-pavilion.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-trough": {
+      "glb": "res://assets/world-paint/base-maps/camp-trough/camp-trough-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-trough/camp-trough-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-trough/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-trough.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "camp-woodpile": {
+      "glb": "res://assets/world-paint/base-maps/camp-woodpile/camp-woodpile-uv.glb",
+      "map": "res://assets/world-paint/base-maps/camp-woodpile/camp-woodpile-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/camp-woodpile/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/camp-woodpile.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "cot": {
+      "glb": "res://assets/world-paint/base-maps/cot/cot-uv.glb",
+      "map": "res://assets/world-paint/base-maps/cot/cot-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/cot/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/cot.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "lib-cart-empty": {
+      "glb": "res://assets/world-paint/base-maps/lib-cart-empty/lib-cart-empty-uv.glb",
+      "map": "res://assets/world-paint/base-maps/lib-cart-empty/lib-cart-empty-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/lib-cart-empty/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/lib-cart-empty.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "lib-cart-loaded": {
+      "glb": "res://assets/world-paint/base-maps/lib-cart-loaded/lib-cart-loaded-uv.glb",
+      "map": "res://assets/world-paint/base-maps/lib-cart-loaded/lib-cart-loaded-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/lib-cart-loaded/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/lib-cart-loaded.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "stool": {
+      "glb": "res://assets/world-paint/base-maps/stool/stool-uv.glb",
+      "map": "res://assets/world-paint/base-maps/stool/stool-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/stool/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/stool.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "vessel-bottle": {
+      "glb": "res://assets/world-paint/base-maps/vessel-bottle/vessel-bottle-uv.glb",
+      "map": "res://assets/world-paint/base-maps/vessel-bottle/vessel-bottle-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/vessel-bottle/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/vessel-bottle.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "vessel-bowl": {
+      "glb": "res://assets/world-paint/base-maps/vessel-bowl/vessel-bowl-uv.glb",
+      "map": "res://assets/world-paint/base-maps/vessel-bowl/vessel-bowl-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/vessel-bowl/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/vessel-bowl.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "vessel-jar-lid-off": {
+      "glb": "res://assets/world-paint/base-maps/vessel-jar-lid-off/vessel-jar-lid-off-uv.glb",
+      "map": "res://assets/world-paint/base-maps/vessel-jar-lid-off/vessel-jar-lid-off-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/vessel-jar-lid-off/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/vessel-jar-lid-off.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "vessel-jar": {
+      "glb": "res://assets/world-paint/base-maps/vessel-jar/vessel-jar-uv.glb",
+      "map": "res://assets/world-paint/base-maps/vessel-jar/vessel-jar-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/vessel-jar/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/vessel-jar.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "workbench": {
+      "glb": "res://assets/world-paint/base-maps/workbench/workbench-uv.glb",
+      "map": "res://assets/world-paint/base-maps/workbench/workbench-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/workbench/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/workbench.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "ws-bench-laid": {
+      "glb": "res://assets/world-paint/base-maps/ws-bench-laid/ws-bench-laid-uv.glb",
+      "map": "res://assets/world-paint/base-maps/ws-bench-laid/ws-bench-laid-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/ws-bench-laid/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/ws-bench-laid.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "ws-bench": {
+      "glb": "res://assets/world-paint/base-maps/ws-bench/ws-bench-uv.glb",
+      "map": "res://assets/world-paint/base-maps/ws-bench/ws-bench-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this mesh (source-assets/meshy/room-props-retexture/2026-11-19-batch2/ws-bench/, lane meshy-retexture-props), baked at 1K onto res://assets/level-props/ws-bench.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    }
+  },
+  "scenesWhat": "Room-theme dressing scenes that are not rolled props (WorldPaint.SceneMaps.cs), keyed by room-theme asset: with a row on, the scene's meshes take the baked parts (glb) and the map as their colour, each surface keeping its family's roughness and metallic. Same review rule as maps.",
+  "scenes": {
+    "reliquary-shrine": {
+      "glb": "res://assets/world-paint/base-maps/reliquary-shrine/reliquary-shrine-uv.glb",
+      "map": "res://assets/world-paint/base-maps/reliquary-shrine/reliquary-shrine-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19/reliquary-shrine-image-reference/, lane meshy-retexture-trial), baked onto the scene's own GLB by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "stone-altar": {
+      "glb": "res://assets/world-paint/base-maps/stone-altar/stone-altar-uv.glb",
+      "map": "res://assets/world-paint/base-maps/stone-altar/stone-altar-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19/stone-altar/, lane meshy-retexture-trial), baked onto the scene's own GLB by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "saint-statue": {
+      "glb": "res://assets/world-paint/base-maps/saint-statue/saint-statue-uv.glb",
+      "map": "res://assets/world-paint/base-maps/saint-statue/saint-statue-base.png",
+      "live": false,
+      "status": "pending-review",
+      "source": "Codex's image-guided Meshy retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19/saint-statue/, lane meshy-retexture-trial), baked onto the scene's own GLB by tools/world-paint/bake_base_map.py. Not live until Adam looks."
+    },
+    "bone-scatter": {
+      "glb": "res://assets/world-paint/base-maps/bone-scatter/bone-scatter-uv.glb",
+      "map": "res://assets/world-paint/base-maps/bone-scatter/bone-scatter-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19-batch2/bone-scatter/, lane meshy-retexture-props), baked at 1K onto res://assets/level-dressing/floor1-models/bone-scatter/bone-scatter-runtime.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "burial-niche-bones": {
+      "glb": "res://assets/world-paint/base-maps/burial-niche-bones/burial-niche-bones-uv.glb",
+      "map": "res://assets/world-paint/base-maps/burial-niche-bones/burial-niche-bones-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19-batch2/burial-niche-bones/, lane meshy-retexture-props), baked at 1K onto res://assets/level-dressing/floor1-models/burial-niche-bones/burial-niche-bones-runtime.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    },
+    "scavenger-barricade": {
+      "glb": "res://assets/world-paint/base-maps/scavenger-barricade/scavenger-barricade-uv.glb",
+      "map": "res://assets/world-paint/base-maps/scavenger-barricade/scavenger-barricade-base.png",
+      "live": true,
+      "status": "live, pending review",
+      "source": "Meshy batch 2 image-guided retexture of this model (source-assets/meshy/room-props-retexture/2026-11-19-batch2/scavenger-barricade/, lane meshy-retexture-props), baked at 1K onto res://assets/level-dressing/floor1-models/scavenger-barricade/scavenger-barricade-runtime.glb by tools/world-paint/bake_base_map.py (lane meshy-batch2-land). Live on the lead's call (lane meshy-batch2-land, December 3, 2026), still pending review under docs/GODOT-MATERIAL-QUALITY.md."
+    }
+  }
+}
