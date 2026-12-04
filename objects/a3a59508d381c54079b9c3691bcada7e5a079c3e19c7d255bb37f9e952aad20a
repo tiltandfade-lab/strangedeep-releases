@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "id": "sm-xsack-hood",
+  "displayName": "X sack hood",
+  "family": "SM",
+  "familyName": "Starter masks",
+  "tier": 1,
+  "category": "head",
+  "slot": "helm",
+  "attach": "rigid",
+  "bones": [
+    "head"
+  ],
+  "allowedRegions": [
+    "head"
+  ],
+  "defaultRegion": "head",
+  "pivot": {
+    "space": "part (glTF, +Y up, metres)",
+    "point": [
+      0.0,
+      1.6036,
+      0.1856
+    ],
+    "normal": [
+      0.0,
+      -0.3325,
+      0.9431
+    ]
+  },
+  "sinkDepthMm": 0.0,
+  "twin": {
+    "kind": "none"
+  },
+  "scaleLimits": [
+    0.85,
+    1.2
+  ],
+  "rotateLimitsDeg": {
+    "pitch": 10,
+    "yaw": 10,
+    "roll": 10
+  },
+  "nudgeAxis": {
+    "name": "surface",
+    "vector": [
+      0.0,
+      -0.3325,
+      0.9431
+    ]
+  },
+  "handles": [
+    {
+      "name": "Width",
+      "at0": "narrow",
+      "at1": "wide",
+      "default": 0.4,
+      "limits": [
+        0.2,
+        1.0
+      ]
+    },
+    {
+      "name": "Height",
+      "at0": "low",
+      "at1": "tall",
+      "default": 0.4,
+      "limits": [
+        0.2,
+        1.0
+      ]
+    },
+    {
+      "name": "Slump",
+      "at0": "stiff",
+      "at1": "slumped",
+      "default": 0.3,
+      "limits": [
+        0.2,
+        1.0
+      ]
+    },
+    {
+      "name": "Eyes",
+      "at0": "pinholes",
+      "at1": "wide holes",
+      "default": 0.4,
+      "limits": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "regionClasses": {
+    "0": "metal"
+  },
+  "materialClasses": [
+    "metal"
+  ],
+  "coverageCm2": 1533.6,
+  "mass": 1533.6,
+  "weightClass": "light",
+  "triangles": 4904,
+  "complexity": 50,
+  "mutateTags": [
+    "light",
+    "weird"
+  ],
+  "references": [],
+  "build": {
+    "glb": "sm-xsack-hood.glb",
+    "glbSha256": "9e543a0bc7ab8234c2b3c6e9fadb9cbc72d038782c89132bc6f9693bd2ebbf74",
+    "glbBytes": 341288,
+    "generator": "tools/armor-kit/build_starter_masks.py",
+    "generatorSha256": "b64102d25b2c9f27867c46e0f1e536ef1eb629e0e0251f9c6f6ddddec4c104a6",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "librarySha256": "4e82df08553858ed3e627adb9fa8e957c30a5b80166e883d905f9439eef2ee4f",
+    "body": "godot/assets/character-workshop/mpfb-human.glb",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "blender": "5.2.2 LTS",
+    "clearanceTargetMm": null,
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "status": "pilot output, not approved art"
+  },
+  "verification": {
+    "glb": {
+      "file": "sm-xsack-hood.glb",
+      "targetNames": [
+        "Width",
+        "Height",
+        "Slump",
+        "Eyes"
+      ],
+      "primitives": [
+        {
+          "vertices": 2632,
+          "triangles": 4904,
+          "targets": 4,
+          "material": 0
+        }
+      ],
+      "triangles": 4904,
+      "vertices": 2632,
+      "targets": {
+        "Width": {
+          "maxDeltaM": 0.01735,
+          "verticesMoved": 2588
+        },
+        "Height": {
+          "maxDeltaM": 0.02,
+          "verticesMoved": 1239
+        },
+        "Slump": {
+          "maxDeltaM": 0.01372,
+          "verticesMoved": 2530
+        },
+        "Eyes": {
+          "maxDeltaM": 0.00195,
+          "verticesMoved": 69
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "head": 2632
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    },
+    "checksPassed": true,
+    "cases": [
+      {
+        "case": "basis",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.0,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.075,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.15,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Height=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.125,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.47,
+        "minClearanceAt": {
+          "vertex": 1838,
+          "at": [
+            -0.0,
+            -0.174,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Height=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.25,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.22,
+        "minClearanceAt": {
+          "vertex": 1837,
+          "at": [
+            0.0,
+            -0.167,
+            1.627
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Slump=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.076,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Slump=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.152,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.416,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Eyes=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.137,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.38,
+        "minClearanceAt": {
+          "vertex": 2442,
+          "at": [
+            -0.0,
+            0.044,
+            1.618
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Eyes=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.275,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.26,
+        "minClearanceAt": {
+          "vertex": 1753,
+          "at": [
+            0.045,
+            -0.154,
+            1.66
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.227,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.416,
+        "minClearanceMm": 6.49,
+        "minClearanceAt": {
+          "vertex": 1228,
+          "at": [
+            -0.0,
+            0.05,
+            1.683
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.454,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.481,
+        "minClearanceMm": 6.49,
+        "minClearanceAt": {
+          "vertex": 1228,
+          "at": [
+            -0.0,
+            0.05,
+            1.683
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "defaults",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.174,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.412,
+        "minClearanceMm": 6.49,
+        "minClearanceAt": {
+          "vertex": 1228,
+          "at": [
+            -0.0,
+            0.05,
+            1.683
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      }
+    ]
+  },
+  "notes": {
+    "mask": true,
+    "ruling": "Starter masks round 2, Adam, October 28: no eggheads, handles, materials.",
+    "eyeHoles": "Two small holes either side of the X's crossing; the head behind is darkness.",
+    "cloth": "Built from the drawn skin (cloth_hoods.py): no box, no corners (Adam, November 21).",
+    "shields": "The mouth hangs over the neck."
+  },
+  "materialSlots": [
+    "sack"
+  ]
+}

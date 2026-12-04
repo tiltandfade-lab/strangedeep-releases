@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "id": "sm-m5-tin",
+  "displayName": "Tin beak M5",
+  "family": "SM",
+  "familyName": "Starter masks",
+  "tier": 1,
+  "category": "head",
+  "slot": "helm",
+  "attach": "rigid",
+  "bones": [
+    "head"
+  ],
+  "allowedRegions": [
+    "head"
+  ],
+  "defaultRegion": "head",
+  "pivot": {
+    "space": "part (glTF, +Y up, metres)",
+    "point": [
+      -0.0002,
+      1.5995,
+      0.2391
+    ],
+    "normal": [
+      -0.0011,
+      -0.2608,
+      0.9654
+    ]
+  },
+  "sinkDepthMm": 0.0,
+  "twin": {
+    "kind": "none"
+  },
+  "scaleLimits": [
+    0.85,
+    1.2
+  ],
+  "rotateLimitsDeg": {
+    "pitch": 10,
+    "yaw": 10,
+    "roll": 10
+  },
+  "nudgeAxis": {
+    "name": "surface",
+    "vector": [
+      -0.0011,
+      -0.2608,
+      0.9654
+    ]
+  },
+  "handles": [
+    {
+      "name": "Width",
+      "at0": "narrow",
+      "at1": "wide",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "name": "Depth",
+      "at0": "close",
+      "at1": "deep",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Crown",
+      "at0": "low",
+      "at1": "high crown",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "regionClasses": {
+    "0": "metal"
+  },
+  "materialClasses": [
+    "metal"
+  ],
+  "coverageCm2": 348.2,
+  "mass": 348.2,
+  "weightClass": "light",
+  "triangles": 2904,
+  "complexity": 30,
+  "mutateTags": [
+    "light",
+    "plain"
+  ],
+  "references": [],
+  "build": {
+    "glb": "sm-m5-tin.glb",
+    "glbSha256": "acea97a940d50b8a17f8c44e442430d2256d9ef93d7e97e847a66e149c0a1ca0",
+    "glbBytes": 296672,
+    "generator": "tools/armor-kit/build_starter_masks.py",
+    "generatorSha256": "b64102d25b2c9f27867c46e0f1e536ef1eb629e0e0251f9c6f6ddddec4c104a6",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "librarySha256": "4e82df08553858ed3e627adb9fa8e957c30a5b80166e883d905f9439eef2ee4f",
+    "body": "godot/assets/character-workshop/mpfb-human.glb",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "blender": "5.2.2 LTS",
+    "clearanceTargetMm": null,
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "status": "pilot output, not approved art"
+  },
+  "verification": {
+    "glb": {
+      "file": "sm-m5-tin.glb",
+      "targetNames": [
+        "Width",
+        "Depth",
+        "Crown"
+      ],
+      "primitives": [
+        {
+          "vertices": 2435,
+          "triangles": 2904,
+          "targets": 3,
+          "material": 0
+        }
+      ],
+      "triangles": 2904,
+      "vertices": 2435,
+      "targets": {
+        "Width": {
+          "maxDeltaM": 0.00086,
+          "verticesMoved": 2433
+        },
+        "Depth": {
+          "maxDeltaM": 0.00135,
+          "verticesMoved": 2435
+        },
+        "Crown": {
+          "maxDeltaM": 0.0005,
+          "verticesMoved": 1083
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "head": 2435
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    },
+    "checksPassed": true,
+    "cases": [
+      {
+        "case": "basis",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.0,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 5.89,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.004,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.06,
+        "minClearanceAt": {
+          "vertex": 129,
+          "at": [
+            -0.049,
+            -0.151,
+            1.651
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.009,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.19,
+        "minClearanceAt": {
+          "vertex": 129,
+          "at": [
+            -0.049,
+            -0.151,
+            1.651
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Depth=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.004,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.05,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Depth=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.007,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.22,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Crown=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.004,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 5.9,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Crown=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.008,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 5.91,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.005,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.27,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.009,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.66,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "defaults",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.003,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 1.0,
+        "minClearanceMm": 6.12,
+        "minClearanceAt": {
+          "vertex": 852,
+          "at": [
+            -0.057,
+            -0.141,
+            1.661
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      }
+    ]
+  },
+  "notes": {
+    "mask": true,
+    "ruling": "The lead, November 19, on Adam's ruling: Codex's Meshy masks are the starter masks. Adam, November 21: the take keeps Codex's shape (Character Presentation, banish all cube heads).",
+    "source": "source-assets/masks/tin-beak-mask/models/meshy/2026-11-16/plain-03/provider-source/model.glb",
+    "sourceSha256": "bb6dec496d5c06de10effedf0a223b6a11f347178ef7a4b8c4dd2c97c880e44f",
+    "triangleBudget": 3000,
+    "sourceCloseness": {
+      "fittedToTake": {
+        "p95Mm": 0.39,
+        "maxMm": 0.39
+      },
+      "takeToFitted": {
+        "p95Mm": 0.18,
+        "maxMm": 0.22
+      },
+      "limits": {
+        "p95Mm": 2.0,
+        "maxMm": 8.0
+      },
+      "pass": true,
+      "pokePatchVertices": 1394,
+      "largestPushMm": 34.0,
+      "selfCrossings": 0,
+      "trimmedTakeVertices": 456
+    }
+  },
+  "materialSlots": [
+    "tin"
+  ]
+}

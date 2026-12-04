@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "id": "sm-p2-pig",
+  "displayName": "Pig mask P2",
+  "family": "SM",
+  "familyName": "Starter masks",
+  "tier": 1,
+  "category": "head",
+  "slot": "helm",
+  "attach": "rigid",
+  "bones": [
+    "head"
+  ],
+  "allowedRegions": [
+    "head"
+  ],
+  "defaultRegion": "head",
+  "pivot": {
+    "space": "part (glTF, +Y up, metres)",
+    "point": [
+      0.009,
+      1.6752,
+      0.2062
+    ],
+    "normal": [
+      0.0601,
+      0.1825,
+      0.9814
+    ]
+  },
+  "sinkDepthMm": 0.0,
+  "twin": {
+    "kind": "none"
+  },
+  "scaleLimits": [
+    0.85,
+    1.2
+  ],
+  "rotateLimitsDeg": {
+    "pitch": 10,
+    "yaw": 10,
+    "roll": 10
+  },
+  "nudgeAxis": {
+    "name": "surface",
+    "vector": [
+      0.0601,
+      0.1825,
+      0.9814
+    ]
+  },
+  "handles": [
+    {
+      "name": "Width",
+      "at0": "narrow",
+      "at1": "wide",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "name": "Depth",
+      "at0": "close",
+      "at1": "deep",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Crown",
+      "at0": "low",
+      "at1": "high crown",
+      "default": 0.3,
+      "limits": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "regionClasses": {
+    "0": "wood"
+  },
+  "materialClasses": [
+    "wood"
+  ],
+  "coverageCm2": 741.0,
+  "mass": 370.5,
+  "weightClass": "light",
+  "triangles": 4000,
+  "complexity": 40,
+  "mutateTags": [
+    "light",
+    "plain"
+  ],
+  "references": [],
+  "build": {
+    "glb": "sm-p2-pig.glb",
+    "glbSha256": "4025231c5709085b61653933a55a757333a3b4c0e644387ee5fcbede5177f098",
+    "glbBytes": 338412,
+    "generator": "tools/armor-kit/build_starter_masks.py",
+    "generatorSha256": "b64102d25b2c9f27867c46e0f1e536ef1eb629e0e0251f9c6f6ddddec4c104a6",
+    "library": "tools/armor-kit/armor_kit_lib.py",
+    "librarySha256": "4e82df08553858ed3e627adb9fa8e957c30a5b80166e883d905f9439eef2ee4f",
+    "body": "godot/assets/character-workshop/mpfb-human.glb",
+    "bodySha256": "397a42e00ffc8cec2e7a9eab3e7d08dff1a633d82a65a1838f4204ab695f8065",
+    "blender": "5.2.2 LTS",
+    "clearanceTargetMm": null,
+    "tagMethod": "coverage: from the centre of every face of the body (the skin and its underclothes) at rest, a ray along the face's normal; the face's area counts when the ray meets the part's standard shape within 15 cm. mass: coverage times the density of each paint region's material type (armor-material-types.json), weighted by that region's share of the part's surface. Pins (charms and fittings) weigh nothing: coverage 0, mass 0.",
+    "status": "pilot output, not approved art"
+  },
+  "verification": {
+    "glb": {
+      "file": "sm-p2-pig.glb",
+      "targetNames": [
+        "Width",
+        "Depth",
+        "Crown"
+      ],
+      "primitives": [
+        {
+          "vertices": 2625,
+          "triangles": 4000,
+          "targets": 3,
+          "material": 0
+        }
+      ],
+      "triangles": 4000,
+      "vertices": 2625,
+      "targets": {
+        "Width": {
+          "maxDeltaM": 0.00129,
+          "verticesMoved": 2624
+        },
+        "Depth": {
+          "maxDeltaM": 0.00129,
+          "verticesMoved": 2623
+        },
+        "Crown": {
+          "maxDeltaM": 0.0011,
+          "verticesMoved": 1764
+        }
+      },
+      "jointCount": 53,
+      "verticesPerBone": {
+        "head": 2625
+      },
+      "verticesNotSingleWeight": 0,
+      "verticesWeightNotOne": 0,
+      "problems": [],
+      "ok": true,
+      "exitCode": 0
+    },
+    "checksPassed": true,
+    "cases": [
+      {
+        "case": "basis",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.0,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.18,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.68
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.005,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.25,
+        "minClearanceAt": {
+          "vertex": 305,
+          "at": [
+            -0.031,
+            -0.153,
+            1.69
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Width=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.01,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.29,
+        "minClearanceAt": {
+          "vertex": 305,
+          "at": [
+            -0.031,
+            -0.153,
+            1.69
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Depth=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.004,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.45,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.68
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Depth=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.009,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.73,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.68
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Crown=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.004,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.2,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.681
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "Crown=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.009,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.22,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.681
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=0.5",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.005,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.64,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.681
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "all=1.0",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.01,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.99,
+        "minClearanceAt": {
+          "vertex": 2013,
+          "at": [
+            -0.013,
+            -0.172,
+            1.612
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      },
+      {
+        "case": "defaults",
+        "flippedFaces": 0,
+        "degenerateFaces": 0,
+        "selfIntersections": 0,
+        "maxEdgeStretch": 1.003,
+        "ringFailures": 0,
+        "minOwnBoneWeight": 0.884,
+        "minClearanceMm": 6.45,
+        "minClearanceAt": {
+          "vertex": 1799,
+          "at": [
+            -0.048,
+            -0.145,
+            1.681
+          ]
+        },
+        "bodyPokesThrough": 0,
+        "pass": true
+      }
+    ]
+  },
+  "notes": {
+    "mask": true,
+    "ruling": "The lead, November 19, on Adam's ruling: Codex's Meshy masks are the starter masks. Adam, November 21: the take keeps Codex's shape (Character Presentation, banish all cube heads).",
+    "source": "source-assets/masks/pig-mask-p2/models/meshy/2026-11-16/plain-03/provider-source/model.glb",
+    "sourceSha256": "7e4e83f98d976ea4a9d1619b447fff68b971e423c9ac0ec6670c4f4611ca5d9b",
+    "triangleBudget": 4000,
+    "sourceCloseness": {
+      "fittedToTake": {
+        "p95Mm": 0.51,
+        "maxMm": 0.7
+      },
+      "takeToFitted": {
+        "p95Mm": 0.42,
+        "maxMm": 0.58
+      },
+      "limits": {
+        "p95Mm": 2.0,
+        "maxMm": 8.0
+      },
+      "pass": true,
+      "pokePatchVertices": 1986,
+      "largestPushMm": 40.0,
+      "selfCrossings": 0,
+      "trimmedTakeVertices": 853
+    }
+  },
+  "materialSlots": [
+    "paper"
+  ]
+}
