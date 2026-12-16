@@ -1,0 +1,1368 @@
+{
+ "schema": 1,
+ "about": "The neon gothic interface's one owner of colours, type, sizes, spacing, frame slices and timings (lane ui-shared, December 11). Every value names the study script line it was read from; nothing here is eyeballed from a picture. Interface code reads this file through NeonGothicTheme and writes no literal of its own (ratchet ui-style-literals). Colours are 0-255 RGB or RGBA; sizes are layout pixels at 1280x720 and 100% scale.",
+ "scale": {
+  "layoutWidth": {
+   "value": 1280,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:S1.1",
+   "note": "interface layer is 1280x720 layout units over the 640x360 world"
+  },
+  "layoutHeight": {
+   "value": 720,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:S1.1"
+  },
+  "defaultPercent": {
+   "value": 80,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:S1.2a",
+   "note": "Adam, November 19: 80 is probably right"
+  },
+  "steps": {
+   "value": [
+    70,
+    80,
+    90,
+    100,
+    115,
+    130
+   ],
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:S1.2",
+   "note": "a PROPOSAL in the sheet; Adam picks"
+  },
+  "textFloorScreenPx": {
+   "value": 9,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:S1.2a"
+  },
+  "textClampNote": {
+   "value": "clamp",
+   "source": "design-kit/layout_inventory_study.py:7",
+   "note": "The studies are drawn at the 100% reference ('Frames are flat stand-ins ... 100% reference', docstring line 7), so their 10 and 11 px labels clamp to the 9 screen px floor at 80%. Lead C ruling, December 11."
+  }
+ },
+ "colour": {
+  "glass": {
+   "value": [
+    7,
+    11,
+    11,
+    238
+   ],
+   "source": "design-kit/layout_inventory_study.py:35"
+  },
+  "teal": {
+   "value": [
+    56,
+    160,
+    150
+   ],
+   "source": "design-kit/layout_inventory_study.py:35"
+  },
+  "dimTeal": {
+   "value": [
+    40,
+    92,
+    86
+   ],
+   "source": "design-kit/layout_inventory_study.py:35"
+  },
+  "pink": {
+   "value": [
+    255,
+    84,
+    184
+   ],
+   "source": "design-kit/layout_inventory_study.py:35",
+   "note": "the single selection colour (C2.9)"
+  },
+  "cyan": {
+   "value": [
+    111,
+    214,
+    255
+   ],
+   "source": "design-kit/layout_inventory_study.py:35"
+  },
+  "bone": {
+   "value": [
+    236,
+    237,
+    223
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "grey": {
+   "value": [
+    164,
+    173,
+    181
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "faint": {
+   "value": [
+    114,
+    124,
+    132
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "green": {
+   "value": [
+    120,
+    220,
+    130
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "red": {
+   "value": [
+    240,
+    108,
+    106
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "amber": {
+   "value": [
+    213,
+    164,
+    76
+   ],
+   "source": "design-kit/layout_inventory_study.py:36"
+  },
+  "rarityCommon": {
+   "alias": "bone",
+   "source": "design-kit/layout_inventory_study.py:37",
+   "note": "Common rarity is bone by design: the studies draw common items in the same (236, 237, 223). One owner: bone."
+  },
+  "rarityMagic": {
+   "value": [
+    110,
+    150,
+    255
+   ],
+   "source": "design-kit/layout_inventory_study.py:37"
+  },
+  "rarityRare": {
+   "value": [
+    242,
+    228,
+    90
+   ],
+   "source": "design-kit/layout_inventory_study.py:37"
+  },
+  "rarityUnique": {
+   "value": [
+    196,
+    150,
+    60
+   ],
+   "source": "design-kit/layout_inventory_study.py:37"
+  },
+  "kindAbility": {
+   "value": [
+    92,
+    138,
+    120
+   ],
+   "source": "design-kit/layout_reward_study2.py:146",
+   "note": "jade"
+  },
+  "kindItem": {
+   "value": [
+    148,
+    140,
+    126
+   ],
+   "source": "design-kit/layout_reward_study2.py:146",
+   "note": "warm stone"
+  },
+  "kindModifier": {
+   "value": [
+    160,
+    100,
+    82
+   ],
+   "source": "design-kit/layout_reward_study2.py:146",
+   "note": "rust"
+  },
+  "elementPhysical": {
+   "value": [
+    190,
+    190,
+    190
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "elementFire": {
+   "value": [
+    240,
+    120,
+    70
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "elementCold": {
+   "value": [
+    110,
+    214,
+    255
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "elementLightning": {
+   "value": [
+    240,
+    220,
+    90
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "elementPoison": {
+   "value": [
+    120,
+    210,
+    110
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "elementMagic": {
+   "value": [
+    180,
+    130,
+    255
+   ],
+   "source": "design-kit/layout_inventory_study.py:38"
+  },
+  "refillTurn": {
+   "value": [
+    126,
+    226,
+    120
+   ],
+   "source": "design-kit/peg_shape_study.py:31",
+   "note": "per turn: the square (also REQUIREMENTS H1.2c, colours pending Adam's pick, DESIGN-GAPS row 17). Changed at part 6 from pegboard_study.py:22 (lead C ruling, December 11): one owner for the peg colours."
+  },
+  "refillEncounter": {
+   "value": [
+    1,
+    236,
+    250
+   ],
+   "source": "design-kit/peg_shape_study.py:31",
+   "note": "per encounter: the diamond (also REQUIREMENTS H1.2c, colours pending Adam's pick, DESIGN-GAPS row 17). Changed at part 6 from pegboard_study.py:22 (lead C ruling, December 11): one owner for the peg colours."
+  },
+  "refillSegment": {
+   "value": [
+    255,
+    166,
+    2
+   ],
+   "source": "design-kit/peg_shape_study.py:32",
+   "note": "per segment: the bar (also REQUIREMENTS H1.2c, colours pending Adam's pick, DESIGN-GAPS row 17). Changed at part 6 from pegboard_study.py:22 (lead C ruling, December 11): one owner for the peg colours."
+  },
+  "refillFloor": {
+   "value": [
+    178,
+    132,
+    255
+   ],
+   "source": "design-kit/peg_shape_study.py:32",
+   "note": "per floor: the star (also REQUIREMENTS H1.2c, colours pending Adam's pick, DESIGN-GAPS row 17). Changed at part 6 from pegboard_study.py:22 (lead C ruling, December 11): one owner for the peg colours."
+  },
+  "rarityLegendaryDraftViolet": {
+   "value": [
+    176,
+    128,
+    255
+   ],
+   "source": "design-kit/pegboard_study.py:22",
+   "note": "DRAFT, an open question for Adam: LEAD-BRIEF section 6 says violet by the October 23 default, but no study draws a legendary item. Its own value, the violet pegboard_study.py draws for the per-floor refill (no longer an alias of refillFloor, which moved to peg_shape_study.py's violet at part 6, so Legendary stays as proven at part 5) so a legendary item has a colour. Lead C ruling, December 11."
+  },
+  "pegSpent": {
+   "value": [
+    112,
+    118,
+    124
+   ],
+   "source": "design-kit/peg_shape_study.py:30",
+   "note": "a spent peg: its shape as a faint grey outline"
+  },
+  "pegSlotFill": {
+   "value": [
+    5,
+    6,
+    9
+   ],
+   "source": "design-kit/peg_shape_study.py:72",
+   "note": "the recessed slot"
+  },
+  "pegSlotLine": {
+   "value": [
+    40,
+    42,
+    52
+   ],
+   "source": "design-kit/peg_shape_study.py:72"
+  },
+  "pegHairline": {
+   "value": [
+    70,
+    74,
+    86
+   ],
+   "source": "design-kit/peg_shape_study.py:77",
+   "note": "the hairline between the cost mark and the pegs"
+  },
+  "rankOwned": {
+   "value": [
+    126,
+    210,
+    200
+   ],
+   "source": "design-kit/layout_inventory_study.py:1173",
+   "note": "a rank node line: owned (also the path line to it)"
+  },
+  "rankOwnedFill": {
+   "value": [
+    20,
+    46,
+    44
+   ],
+   "source": "design-kit/layout_inventory_study.py:1174"
+  },
+  "rankCurrentFill": {
+   "value": [
+    40,
+    48,
+    50
+   ],
+   "source": "design-kit/layout_inventory_study.py:1174"
+  },
+  "rankNextLine": {
+   "value": [
+    150,
+    160,
+    162
+   ],
+   "source": "design-kit/layout_inventory_study.py:1173"
+  },
+  "rankNextFill": {
+   "value": [
+    16,
+    22,
+    24
+   ],
+   "source": "design-kit/layout_inventory_study.py:1174"
+  },
+  "rankFutureLine": {
+   "value": [
+    60,
+    72,
+    74
+   ],
+   "source": "design-kit/layout_inventory_study.py:1173"
+  },
+  "rankFutureFill": {
+   "value": [
+    11,
+    15,
+    17
+   ],
+   "source": "design-kit/layout_inventory_study.py:1174"
+  },
+  "rankFutureText": {
+   "value": [
+    100,
+    112,
+    114
+   ],
+   "source": "design-kit/layout_inventory_study.py:1182",
+   "note": "the number inside a future node"
+  },
+  "rankGlow": {
+   "value": [
+    126,
+    210,
+    200,
+    80
+   ],
+   "source": "design-kit/layout_inventory_study.py:1178",
+   "note": "the glow behind the current node"
+  },
+  "keyFill": {
+   "value": [
+    24,
+    30,
+    32
+   ],
+   "source": "design-kit/layout_inventory_study.py:483",
+   "note": "the inside of a key badge (keyhints 483) and of a controller button (pad_hints 473, 475)"
+  },
+  "padA": {
+   "value": [
+    110,
+    200,
+    110
+   ],
+   "source": "design-kit/layout_inventory_study.py:472",
+   "note": "controller face button A: the ring and the letter"
+  },
+  "padB": {
+   "value": [
+    220,
+    100,
+    100
+   ],
+   "source": "design-kit/layout_inventory_study.py:472",
+   "note": "controller face button B: the ring and the letter"
+  },
+  "padX": {
+   "value": [
+    100,
+    150,
+    240
+   ],
+   "source": "design-kit/layout_inventory_study.py:472",
+   "note": "controller face button X: the ring and the letter"
+  },
+  "padY": {
+   "value": [
+    230,
+    200,
+    90
+   ],
+   "source": "design-kit/layout_inventory_study.py:472",
+   "note": "controller face button Y: the ring and the letter"
+  }
+ },
+ "type": {
+  "face": {
+   "value": "League Spartan",
+   "source": "design-kit/layout_inventory_study.py:34",
+   "note": "variable font design-kit/sources/fonts-ofl/leaguespartan/LeagueSpartan[wght].ttf (OFL); the game copy is Part 2"
+  },
+  "titleMaxLines": {
+   "value": 4,
+   "source": "design-kit/layout_inventory_study.py:394"
+  },
+  "file": {
+   "value": "res://assets/player-ui/fonts/LeagueSpartan-wght.ttf",
+   "source": "design-kit/sources/fonts-ofl/provenance.json",
+   "note": "League Spartan 2.002 variable font, OFL; only the file, byte identical. Its wght axis runs 100 to 900 with default 100, so every use sets the weight."
+  },
+  "weightAxis": {
+   "value": "wght",
+   "source": "design-kit/sources/fonts-ofl/provenance.json"
+  },
+  "capHeightRatio": {
+   "value": 0.66,
+   "source": "design-kit/sources/fonts-ofl/provenance.json",
+   "note": "OS/2 sCapHeight over unitsPerEm of LeagueSpartan-wght.ttf; used for a cap that is not in the studies (a floored one)"
+  }
+ },
+ "spacing": {
+  "cardPadding": {
+   "value": 18,
+   "source": "design-kit/layout_inventory_study.py:401"
+  },
+  "statStep": {
+   "value": 50,
+   "source": "design-kit/layout_inventory_study.py:401"
+  },
+  "titleLineGap": {
+   "value": 5,
+   "source": "design-kit/layout_inventory_study.py:437"
+  },
+  "groupGap": {
+   "value": 14,
+   "source": "design-notebook/Strangedeep/Visual Direction/Interface Design Checklist.md:C2.3"
+  },
+  "lineGapMin": {
+   "value": 2,
+   "source": "design-notebook/Strangedeep/Visual Direction/Interface Design Checklist.md:C2.3"
+  },
+  "lineGapMax": {
+   "value": 4,
+   "source": "design-notebook/Strangedeep/Visual Direction/Interface Design Checklist.md:C2.3"
+  }
+ },
+ "frame": {
+  "atlas": {
+   "value": "design-kit/sources/codex/screens/ng6-a-hud-attempt-2.png",
+   "source": "design-kit/layout_inventory_study.py:62"
+  },
+  "tealSourceRect": {
+   "value": [
+    1200,
+    871,
+    1418,
+    956
+   ],
+   "source": "design-kit/layout_inventory_study.py:64",
+   "note": "x0,y0,x1,y1 in the atlas"
+  },
+  "pinkSourceRect": {
+   "value": [
+    394,
+    833,
+    508,
+    991
+   ],
+   "source": "design-kit/layout_inventory_study.py:64"
+  },
+  "sliceMargin": {
+   "value": 9,
+   "source": "design-kit/layout_inventory_study.py:67",
+   "note": "the nine-slice's c"
+  },
+  "cornerRadius": {
+   "value": 4,
+   "source": "design-kit/layout_inventory_study.py:67"
+  },
+  "lineWidth": {
+   "value": 2,
+   "source": "design-kit/layout_inventory_study.py:97"
+  },
+  "backing": {
+   "value": [
+    4,
+    7,
+    8,
+    200
+   ],
+   "source": "design-kit/layout_inventory_study.py:100"
+  },
+  "recolourLineFloor": {
+   "value": 40,
+   "source": "design-kit/layout_inventory_study.py:88",
+   "note": "brightness above this becomes the new colour"
+  },
+  "recolourLineSpan": {
+   "value": 140,
+   "source": "design-kit/layout_inventory_study.py:88"
+  },
+  "recolourDarken": {
+   "value": 0.62,
+   "source": "design-kit/layout_inventory_study.py:92",
+   "note": "0.86 for pink, drawn as generated"
+  },
+  "recolourDarkenPink": {
+   "value": 0.86,
+   "source": "design-kit/layout_inventory_study.py:92"
+  },
+  "haloBlur": {
+   "value": 4,
+   "source": "design-kit/layout_inventory_study.py:105"
+  },
+  "haloAlpha": {
+   "value": 0.55,
+   "source": "design-kit/layout_inventory_study.py:105"
+  },
+  "haloMargin": {
+   "value": 8,
+   "source": "design-kit/layout_inventory_study.py:103"
+  },
+  "contentInset": {
+   "value": 9,
+   "source": "design-kit/layout_inventory_study.py:67",
+   "note": "Text and content start at least this many layout px inside a glass line (lead C ruling, December 11): the study's own nine-slice margin, which clears the pink halo spill (DESIGN-GAPS row 12). Screens read this token; none types an inset."
+  },
+  "tealFile": {
+   "value": "res://assets/player-ui/neon-gothic/glass/glass-teal.png",
+   "source": "design-kit/layout_inventory_study.py:64",
+   "note": "the study's TEAL_FRAME rectangle cropped from the atlas, no other change; see glass/README.md"
+  },
+  "pinkFile": {
+   "value": "res://assets/player-ui/neon-gothic/glass/glass-pink.png",
+   "source": "design-kit/layout_inventory_study.py:64"
+  },
+  "haloLineThreshold": {
+   "value": 70,
+   "source": "design-kit/layout_inventory_study.py:102",
+   "note": "brightness above this is the frame line the halo is blurred from"
+  },
+  "minPanelWidth": {
+   "value": 40,
+   "source": "design-kit/layout_inventory_study.py:98"
+  },
+  "minPanelHeight": {
+   "value": 22,
+   "source": "design-kit/layout_inventory_study.py:98"
+  },
+  "measuredMinimumMarginTeal": {
+   "value": 5,
+   "source": "design-kit/sources/codex/screens/ng6-a-hud-attempt-2.png",
+   "note": "MEASURED from the crop: the teal line is 2 px thick and its brightness falls to within 6 levels of the interior by depth 4 or 5 at every edge; corner shape ends within 3 px. 9 (the study's c) is kept: any margin from 5 up gives the same straight edges."
+  },
+  "measuredMinimumMarginPink": {
+   "value": 8,
+   "source": "design-kit/sources/codex/screens/ng6-a-hud-attempt-2.png",
+   "note": "MEASURED from the crop: the pink line is 5 to 6 px thick, falling to the interior by depth 6 to 7; corner shape ends within 8 px. 9 clears it."
+  }
+ },
+ "rarity": {
+  "cardRadius": {
+   "value": 10,
+   "source": "design-kit/layout_reward_study2.py:45",
+   "note": "the slab card silhouette; the arch and the medallion (shape_mask, lines 30 to 45) belong to the reward screen lane"
+  },
+  "rimWidth": {
+   "value": 4,
+   "source": "design-kit/layout_reward_study2.py:246",
+   "note": "the rarity colour band along the inside of the silhouette"
+  },
+  "outerWidth": {
+   "value": 1,
+   "source": "design-kit/layout_reward_study2.py:247",
+   "note": "the bright outer line over the band"
+  },
+  "outerMul": {
+   "value": 0.45,
+   "source": "design-kit/layout_reward_study2.py:247",
+   "note": "outer line colour is the rarity colour times this plus outerAdd, per channel, capped at 255"
+  },
+  "outerAdd": {
+   "value": 140,
+   "source": "design-kit/layout_reward_study2.py:247"
+  },
+  "haloPad": {
+   "value": 40,
+   "source": "design-kit/layout_reward_study2.py:268",
+   "note": "the study draws each card on a canvas 80 px wider and taller than the card"
+  },
+  "haloTightBlurLifted": {
+   "value": 5,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloTightAlphaLifted": {
+   "value": 255,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloWideBlurLifted": {
+   "value": 18,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloWideAlphaLifted": {
+   "value": 190,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloTightBlurResting": {
+   "value": 5,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloTightAlphaResting": {
+   "value": 170,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloWideBlurResting": {
+   "value": 16,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "haloWideAlphaResting": {
+   "value": 110,
+   "source": "design-kit/layout_reward_study2.py:274"
+  },
+  "edgeBand": {
+   "value": 2,
+   "source": "design-kit/layout_reward_study2.py:79",
+   "note": "particles that start on the edge pick a pixel of the silhouette minus itself shrunk by this"
+  },
+  "spreadMul": {
+   "value": 0.5,
+   "source": "design-kit/layout_reward_study2.py:81",
+   "note": "bright particle colour is the rarity colour times this plus spreadAdd"
+  },
+  "spreadAdd": {
+   "value": 128,
+   "source": "design-kit/layout_reward_study2.py:81"
+  },
+  "emberChance": {
+   "value": 0.45,
+   "source": "design-kit/layout_reward_study2.py:83",
+   "note": "chance a particle is an ember rising off the top instead of starting on the edge"
+  },
+  "emberXInset": {
+   "value": 10,
+   "source": "design-kit/layout_reward_study2.py:84"
+  },
+  "emberYMin": {
+   "value": -34,
+   "source": "design-kit/layout_reward_study2.py:84"
+  },
+  "emberYMax": {
+   "value": 30,
+   "source": "design-kit/layout_reward_study2.py:84"
+  },
+  "jitterX": {
+   "value": 14,
+   "source": "design-kit/layout_reward_study2.py:85",
+   "note": "each particle is moved by up to this either way sideways"
+  },
+  "jitterYMin": {
+   "value": -18,
+   "source": "design-kit/layout_reward_study2.py:85"
+  },
+  "jitterYMax": {
+   "value": 8,
+   "source": "design-kit/layout_reward_study2.py:85"
+  },
+  "alphaMin": {
+   "value": 140,
+   "source": "design-kit/layout_reward_study2.py:86"
+  },
+  "alphaMax": {
+   "value": 255,
+   "source": "design-kit/layout_reward_study2.py:86"
+  },
+  "brightChance": {
+   "value": 0.5,
+   "source": "design-kit/layout_reward_study2.py:86"
+  },
+  "sparkleChance": {
+   "value": 0.35,
+   "source": "design-kit/layout_reward_study2.py:87",
+   "note": "a particle is a four-point sparkle this often, otherwise a round dot"
+  },
+  "sparkleSizeMin": {
+   "value": 4,
+   "source": "design-kit/layout_reward_study2.py:88"
+  },
+  "sparkleSizeMax": {
+   "value": 9,
+   "source": "design-kit/layout_reward_study2.py:88"
+  },
+  "sparkleWaist": {
+   "value": 0.22,
+   "source": "design-kit/layout_reward_study2.py:88",
+   "note": "the waist of the four points as a share of the size"
+  },
+  "dotRadiusMin": {
+   "value": 0.8,
+   "source": "design-kit/layout_reward_study2.py:91"
+  },
+  "dotRadiusMax": {
+   "value": 2.4,
+   "source": "design-kit/layout_reward_study2.py:91"
+  },
+  "bloomBlur": {
+   "value": 3,
+   "source": "design-kit/layout_reward_study2.py:92",
+   "note": "one blurred copy of the particle layer under the sharp one"
+  },
+  "edgeCut": {
+   "value": 128,
+   "source": "design-kit/layout_reward_study2.py:79",
+   "note": "an edge pixel is one whose coverage in the silhouette minus its shrunk copy is above this"
+  },
+  "rasterOffset": {
+   "value": -0.5,
+   "source": "design-kit/layout_reward_study2.py:88",
+   "note": "FITTED to PIL ImageDraw by matching the coverage of the 164 particles the study drew in the review harness; about one edge pixel in five still differs: the study's shapes sit this far (px, both ways) from where a pixel-centre test puts them"
+  },
+  "dotReach": {
+   "value": 0.5,
+   "source": "design-kit/layout_reward_study2.py:91",
+   "note": "FITTED to PIL ImageDraw by matching the coverage of the 164 particles the study drew in the review harness; about one edge pixel in five still differs: a dot reaches this far past its radius"
+  },
+  "sparkleReach": {
+   "value": 1,
+   "source": "design-kit/layout_reward_study2.py:88",
+   "note": "FITTED to PIL ImageDraw by matching the coverage of the 164 particles the study drew in the review harness; about one edge pixel in five still differs: a sparkle's arms reach this far past their length"
+  }
+ },
+ "shape": {
+  "supersample": {
+   "value": 8,
+   "source": "design-kit/peg_shape_study.py:41",
+   "note": "every shape is drawn at this many times its size and shrunk, as the study does"
+  },
+  "squareInset": {
+   "value": 1,
+   "source": "design-kit/peg_shape_study.py:46",
+   "note": "px, final size"
+  },
+  "barTop": {
+   "value": 0.26,
+   "source": "design-kit/peg_shape_study.py:48"
+  },
+  "barBottom": {
+   "value": 0.74,
+   "source": "design-kit/peg_shape_study.py:48"
+  },
+  "barRadius": {
+   "value": 0.2,
+   "source": "design-kit/peg_shape_study.py:48"
+  },
+  "starInner": {
+   "value": 0.46,
+   "source": "design-kit/peg_shape_study.py:49"
+  },
+  "starDrop": {
+   "value": 1.08,
+   "source": "design-kit/peg_shape_study.py:49"
+  },
+  "triangle": {
+   "value": [
+    0.5,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "source": "design-kit/peg_shape_study.py:44",
+   "note": "x, y pairs, 0 to 1 of the shape's box"
+  },
+  "bolt": {
+   "value": [
+    0.62,
+    0,
+    0.12,
+    0.56,
+    0.48,
+    0.56,
+    0.34,
+    1,
+    0.9,
+    0.4,
+    0.55,
+    0.4
+   ],
+   "source": "design-kit/peg_shape_study.py:45",
+   "note": "x, y pairs, 0 to 1 of the shape's box"
+  },
+  "diamond": {
+   "value": [
+    0.5,
+    0,
+    1,
+    0.5,
+    0.5,
+    1,
+    0,
+    0.5
+   ],
+   "source": "design-kit/peg_shape_study.py:47",
+   "note": "x, y pairs, 0 to 1 of the shape's box"
+  }
+ },
+ "peg": {
+  "size": {
+   "value": 10,
+   "source": "design-kit/peg_shape_study.py:64",
+   "note": "a peg on the ability bar"
+  },
+  "dumpSize": {
+   "value": 12,
+   "source": "design-kit/pegboard_study.py:76",
+   "note": "a peg in the stat dump (REQUIREMENTS H1.2c: pegs 12 px)"
+  },
+  "gap": {
+   "value": 2,
+   "source": "design-kit/peg_shape_study.py:64"
+  },
+  "chipPad": {
+   "value": 2,
+   "source": "design-kit/peg_shape_study.py:72",
+   "note": "px between the chip's edge and a peg"
+  },
+  "chipRadius": {
+   "value": 3,
+   "source": "design-kit/peg_shape_study.py:72"
+  },
+  "costSize": {
+   "value": 6,
+   "source": "design-kit/peg_shape_study.py:70",
+   "note": "the cost mark on the chip, 6 px against 10 px pegs"
+  },
+  "costGap": {
+   "value": 1,
+   "source": "design-kit/peg_shape_study.py:75"
+  },
+  "hairlineBlock": {
+   "value": 3,
+   "source": "design-kit/peg_shape_study.py:77"
+  },
+  "glowMargin": {
+   "value": 4,
+   "source": "design-kit/peg_shape_study.py:59"
+  },
+  "glowBlur": {
+   "value": 2,
+   "source": "design-kit/peg_shape_study.py:59"
+  },
+  "glowAlpha": {
+   "value": 0.55,
+   "source": "design-kit/peg_shape_study.py:59"
+  },
+  "spentErode": {
+   "value": 3,
+   "source": "design-kit/peg_shape_study.py:57",
+   "note": "the outline is the shape minus itself shrunk by a (3 by 3) minimum filter"
+  }
+ },
+ "rank": {
+  "nodeSize": {
+   "value": 34,
+   "source": "design-kit/layout_inventory_study.py:1269",
+   "note": "the size the abilities screen draws the nodes at"
+  },
+  "lineCurrent": {
+   "value": 3,
+   "source": "design-kit/layout_inventory_study.py:1177"
+  },
+  "lineNext": {
+   "value": 2,
+   "source": "design-kit/layout_inventory_study.py:1177"
+  },
+  "lineOther": {
+   "value": 1,
+   "source": "design-kit/layout_inventory_study.py:1177"
+  },
+  "glowRadius": {
+   "value": 28,
+   "source": "design-kit/layout_inventory_study.py:1178"
+  },
+  "glowBlur": {
+   "value": 9,
+   "source": "design-kit/layout_inventory_study.py:1178"
+  },
+  "triangleApex": {
+   "value": 2,
+   "source": "design-kit/layout_inventory_study.py:1181",
+   "note": "the triangle reaches this far past the node box at the apex and the corners"
+  },
+  "reach": {
+   "value": 0.5,
+   "source": "design-kit/layout_inventory_study.py:1177",
+   "note": "PIL draws a shape's box with both ends included, so every edge reaches half a pixel past the box (the same fit as the slab radius in part 5)"
+  },
+  "triangleSide": {
+   "value": 1.15,
+   "source": "design-kit/layout_inventory_study.py:1181",
+   "note": "fitted: PIL draws the triangle's slanted outline this many times the line width, measured across a row (1, 2 and 3 px lines read 1, 2 and 3 to 4 px)"
+  },
+  "labelNudge": {
+   "value": 1,
+   "source": "design-kit/layout_inventory_study.py:1182",
+   "note": "fitted, sideways only: PIL centres a number on its advance width, Godot on the glyph's ink, which lands it about 1 px left of the study. Up and down the digit's capital band is centred on the shape's optical centre (DESIGN-GAPS row 23), not fitted."
+  },
+  "diamondLines": {
+   "value": [
+    3,
+    3,
+    1
+   ],
+   "source": "design-kit/layout_inventory_study.py:1177",
+   "note": "fitted: PIL draws a diamond's 2 px outline 3 px wide across a row (1 px stays 1, 3 px stays 3); current, next, other"
+  }
+ },
+ "glyph": {
+  "cardSize": {
+   "value": 80,
+   "source": "design-kit/layout_reward_study2.py:199",
+   "note": "the glyph on a reward card, drawn at 80 px"
+  },
+  "nearSum": {
+   "value": 40,
+   "source": "design-kit/layout_reward_study2.py:109",
+   "note": "a pixel is bone (or half bone) when its three channels differ from the icon colour by less than this, added up"
+  },
+  "halfAlpha": {
+   "value": 130,
+   "source": "design-kit/layout_reward_study2.py:115",
+   "note": "the 50% bone stays half transparent"
+  },
+  "fallbackMinCount": {
+   "value": 20,
+   "source": "design-kit/layout_reward_study2.py:108",
+   "note": "an icon missing from the manifest (the modifier icons): the bone is the brightest colour used by more than this many pixels"
+  },
+  "shadowAlpha": {
+   "value": 0.7,
+   "source": "design-kit/layout_reward_study2.py:200",
+   "note": "the glyph casts a little shadow on the glass: its own shape at this strength"
+  },
+  "shadowBlur": {
+   "value": 3,
+   "source": "design-kit/layout_reward_study2.py:200"
+  },
+  "shadowOffsetX": {
+   "value": 2,
+   "source": "design-kit/layout_reward_study2.py:201"
+  },
+  "shadowOffsetY": {
+   "value": 3,
+   "source": "design-kit/layout_reward_study2.py:201"
+  }
+ },
+ "bust": {
+  "cropPigHead": {
+   "value": [
+    45,
+    0,
+    185,
+    150
+   ],
+   "source": "design-kit/layout_reward_study.py:18",
+   "note": "the battle HUD's portrait crop of a 256 px bust render, left, top, right, bottom"
+  },
+  "cropDollFace": {
+   "value": [
+    35,
+    0,
+    190,
+    150
+   ],
+   "source": "design-kit/layout_reward_study.py:18"
+  },
+  "cropFencingMask": {
+   "value": [
+    45,
+    0,
+    200,
+    158
+   ],
+   "source": "design-kit/layout_reward_study.py:18"
+  },
+  "cropBlackXSack": {
+   "value": [
+    45,
+    0,
+    200,
+    158
+   ],
+   "source": "design-kit/layout_reward_study.py:18",
+   "note": "PROPOSAL, DESIGN-GAPS row 27: no study draws the black X sack; it takes the fencing mask box, the nearest head shape"
+  },
+  "sizeRow": {
+   "value": 26,
+   "source": "design-kit/layout_reward_study.py:117",
+   "note": "a party row"
+  },
+  "sizeCard": {
+   "value": 52,
+   "source": "design-kit/layout_reward_study.py:253"
+  },
+  "sizeStrip": {
+   "value": 74,
+   "source": "design-kit/layout_reward_study2.py:397"
+  },
+  "sizeSpotlight": {
+   "value": 70,
+   "source": "design-kit/layout_reward_study3.py:82"
+  },
+  "containBox": {
+   "value": [
+    64,
+    70
+   ],
+   "source": "design-kit/layout_band_study.py:147",
+   "note": "the hero panel fits the crop inside this box, keeping its shape"
+  }
+ },
+ "hint": {
+  "keyHeight": {
+   "value": 20,
+   "source": "design-kit/layout_inventory_study.py:483",
+   "note": "a key badge is drawn from y to y+20 inclusive"
+  },
+  "keyPad": {
+   "value": 12,
+   "source": "design-kit/layout_inventory_study.py:482",
+   "note": "width of the key text plus this"
+  },
+  "keyRadius": {
+   "value": 3,
+   "source": "design-kit/layout_inventory_study.py:483"
+  },
+  "gap": {
+   "value": 6,
+   "source": "design-kit/layout_inventory_study.py:484",
+   "note": "between a badge and its word"
+  },
+  "wordTop": {
+   "value": 4,
+   "source": "design-kit/layout_inventory_study.py:485",
+   "note": "top of the word below the badge top"
+  },
+  "step": {
+   "value": 18,
+   "source": "design-kit/layout_inventory_study.py:485",
+   "note": "between one word and the next badge"
+  },
+  "padButton": {
+   "value": 20,
+   "source": "design-kit/layout_inventory_study.py:473",
+   "note": "a face button circle, x to x+20 inclusive"
+  },
+  "padButtonRing": {
+   "value": 2,
+   "source": "design-kit/layout_inventory_study.py:473"
+  },
+  "padButtonStep": {
+   "value": 26,
+   "source": "design-kit/layout_inventory_study.py:473"
+  },
+  "padTabPad": {
+   "value": 14,
+   "source": "design-kit/layout_inventory_study.py:475",
+   "note": "width of the tab text plus this"
+  },
+  "padTabInset": {
+   "value": [
+    1,
+    19
+   ],
+   "source": "design-kit/layout_inventory_study.py:475",
+   "note": "a bumper tab is drawn from y+1 to y+19 inclusive"
+  },
+  "padTabRadius": {
+   "value": 6,
+   "source": "design-kit/layout_inventory_study.py:475"
+  }
+ },
+ "motion": {
+  "restDim": {
+   "value": 0.66,
+   "source": "design-kit/layout_reward_study2.py:147",
+   "note": "cards not viewed dim to two thirds (C6.4c)"
+  },
+  "dealFps": {
+   "value": 25,
+   "source": "design-kit/layout_reward_study2.py:500"
+  },
+  "dealStartFrame": {
+   "value": 6,
+   "source": "design-kit/layout_reward_study2.py:516"
+  },
+  "dealGapFrames": {
+   "value": 3,
+   "source": "design-kit/layout_reward_study2.py:516"
+  },
+  "dealFlyFrames": {
+   "value": 12,
+   "source": "design-kit/layout_reward_study2.py:516"
+  },
+  "dealFlipFrames": {
+   "value": 6,
+   "source": "design-kit/layout_reward_study2.py:516"
+  },
+  "easeOutCubic": {
+   "value": "1-(1-u)^3",
+   "source": "design-kit/layout_reward_study2.py:515",
+   "note": "clamped u in 0..1"
+  },
+  "sparkCountResting": {
+   "value": 4,
+   "source": "design-kit/layout_reward_study2.py:301"
+  },
+  "sparkCountHoverMagic": {
+   "value": 14,
+   "source": "design-kit/layout_reward_study2.py:301"
+  },
+  "sparkCountHoverRare": {
+   "value": 24,
+   "source": "design-kit/layout_reward_study2.py:301"
+  },
+  "sparkCountHoverUnique": {
+   "value": 32,
+   "source": "design-kit/layout_reward_study2.py:301"
+  },
+  "twinklePeriod": {
+   "value": 1.6,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:85",
+   "note": "FITTED, not drawn in any study: seconds for one sparkle to rise, hold and fade; S4.8 says a few at a time on their own delays"
+  },
+  "twinkleLitShare": {
+   "value": 0.3,
+   "source": "docs/production/ui-survey-2026-11-05/REQUIREMENTS.md:85",
+   "note": "FITTED: the share of a sparkle's period it is lit, so a few of them show at a time"
+  },
+  "emberRise": {
+   "value": 22,
+   "source": "design-kit/layout_reward_study2.py:77",
+   "note": "FITTED: layout px an ember drifts up over a period; the study docstring says drifting up, the frame is still"
+  }
+ },
+ "tier": {
+  "screenTitle": {
+   "value": {
+    "weight": 700,
+    "colour": "bone",
+    "tracking": 1,
+    "caps": true,
+    "cap": 30,
+    "fontSize": 45
+   },
+   "source": "design-kit/layout_inventory_study.py:1137",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. screen title: set caps, bold, tracked 1 px (C2.13)"
+  },
+  "name": {
+   "value": {
+    "weight": 600,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 20,
+    "fontSize": 31,
+    "capSizes": [
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12
+    ],
+    "fontSizes": [
+     31,
+     28,
+     28,
+     26,
+     23,
+     22,
+     22,
+     20,
+     18
+    ]
+   },
+   "source": "design-kit/layout_inventory_study.py:437",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. an item or ability name; steps down cap 20 to 12 until it fits in four lines (capSizes, fontSizes); rarity colour when not common"
+  },
+  "value": {
+   "value": {
+    "weight": 600,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 17,
+    "fontSize": 26
+   },
+   "source": "design-kit/layout_inventory_study.py:446",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. a stat number; green, red or amber when compared"
+  },
+  "panelHead": {
+   "value": {
+    "weight": 700,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 13,
+    "fontSize": 20
+   },
+   "source": "design-kit/layout_inventory_study.py:339",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. a panel's heading line"
+  },
+  "tab": {
+   "value": {
+    "weight": 700,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 12,
+    "fontSize": 18
+   },
+   "source": "design-kit/layout_inventory_study.py:461",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. a tab label"
+  },
+  "body": {
+   "value": {
+    "weight": 500,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 13,
+    "fontSize": 20
+   },
+   "source": "design-kit/layout_inventory_study.py:452",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. effect lines under the card's rule (500 under 14 px)"
+  },
+  "note": {
+   "value": {
+    "weight": 500,
+    "colour": "grey",
+    "tracking": 0,
+    "caps": false,
+    "cap": 12,
+    "fontSize": 18
+   },
+   "source": "design-kit/layout_inventory_study.py:599",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. quality and requirement lines, grey"
+  },
+  "kind": {
+   "value": {
+    "weight": 600,
+    "colour": "faint",
+    "tracking": 0,
+    "caps": false,
+    "cap": 11,
+    "fontSize": 16
+   },
+   "source": "design-kit/layout_inventory_study.py:438",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. an item's kind line"
+  },
+  "statLabel": {
+   "value": {
+    "weight": 600,
+    "colour": "faint",
+    "tracking": 0,
+    "caps": false,
+    "cap": 10,
+    "fontSize": 15
+   },
+   "source": "design-kit/layout_inventory_study.py:446",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. the small label under a stat number"
+  },
+  "keyHint": {
+   "value": {
+    "weight": 700,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "cap": 11,
+    "fontSize": 16
+   },
+   "source": "design-kit/layout_inventory_study.py:463",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. a key's letter in its badge"
+  },
+  "badge": {
+   "value": {
+    "weight": 600,
+    "colour": "glass",
+    "tracking": 0,
+    "caps": false,
+    "cap": 10,
+    "fontSize": 15
+   },
+   "source": "design-kit/layout_inventory_study.py:434",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. corner badge text, dark on the card colour"
+  },
+  "rankNumber": {
+   "value": {
+    "cap": 13,
+    "weight": 800,
+    "colour": "bone",
+    "tracking": 0,
+    "caps": false,
+    "fontSize": 20
+   },
+   "source": "design-kit/layout_inventory_study.py:1182",
+   "note": "the number inside a rank node; a rung the part 2 ladder missed (13 / 800 bone), found when the nodes were built"
+  },
+  "keyHintWord": {
+   "value": {
+    "weight": 600,
+    "colour": "grey",
+    "tracking": 0,
+    "caps": false,
+    "cap": 11,
+    "fontSize": 16
+   },
+   "source": "design-kit/layout_inventory_study.py:485",
+   "note": "cap = capital-letter height in layout px, which is what the studies' face(path, cap, ...) takes (design-kit/font_wall.py:41); fontSize = the font size that call lands on, computed by running it. the word after a key badge or controller button, one or two words"
+  }
+ }
+}
